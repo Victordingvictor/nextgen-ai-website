@@ -290,18 +290,25 @@
     .intro-mark{position:relative;z-index:1;width:clamp(260px,32vw,420px);aspect-ratio:1;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;overflow:visible;cursor:pointer}
     .intro-mark:hover{background:transparent;box-shadow:none;transform:scale(1.025)}
     .intro-logo-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:visible}
+    .intro-guides{position:absolute;z-index:0;inset:-16%;width:132%;height:132%;overflow:visible;pointer-events:none;opacity:0;animation:introGuides 1.65s ease both}
+    .intro-guide-lines{fill:none;stroke:rgba(255,255,255,.78);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+    .intro-guide-lines path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:guideTrace 1.05s cubic-bezier(.2,.7,.2,1) both}
+    .intro-guide-lines circle{fill:#fff;stroke:none;opacity:0;animation:guideNodes .55s ease .45s both}
     .intro-stage-shape{position:absolute;width:82%;height:88%;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,70,28,.12))}
     .intro-stage-shape path{stroke-linecap:round;stroke-linejoin:round}
-    .intro-dashed{opacity:0;animation:introDashed 6.2s ease both}
+    .intro-dashed{opacity:0;animation:introDashed 8s ease both}
     .intro-dashed path{stroke-width:2.5;stroke-dasharray:10 11}
-    .intro-outline{opacity:0;animation:introOutline 6.2s ease both}
-    .intro-outline path{stroke-width:4;stroke-dasharray:1000;stroke-dashoffset:1000;animation:introSolidTrace 1.1s ease 2.1s both}
-    .intro-filled{opacity:0;animation:introFilled 6.2s ease both}
+    .intro-outline{opacity:0;animation:introOutline 8s ease both}
+    .intro-outline path{stroke-width:4;stroke-dasharray:1000;stroke-dashoffset:1000;animation:introSolidTrace 1.1s ease 3s both}
+    .intro-filled{opacity:0;animation:introFilled 8s ease both}
     .intro-full-logo{position:absolute;width:118%;max-width:78vw;max-height:86vh;height:auto;object-fit:contain;opacity:0;transform:scale(2.02);filter:drop-shadow(0 14px 28px rgba(0,70,28,.14));animation:introFullLogo 8s cubic-bezier(.2,.7,.2,1) both}
-    @keyframes introDashed{0%,2%{opacity:0}5%,31%{opacity:1}36%,100%{opacity:0}}
-    @keyframes introOutline{0%,32%{opacity:0}34%,55%{opacity:1}59%,100%{opacity:0}}
+    @keyframes guideTrace{to{stroke-dashoffset:0}}
+    @keyframes guideNodes{to{opacity:.85;transform:scale(1)}}
+    @keyframes introGuides{0%,4%{opacity:0}18%,62%{opacity:.82}100%{opacity:0}}
+    @keyframes introDashed{0%,17%{opacity:0}20%,35%{opacity:1}39%,100%{opacity:0}}
+    @keyframes introOutline{0%,35%{opacity:0}37%,50%{opacity:1}56%,100%{opacity:0}}
     @keyframes introSolidTrace{to{stroke-dashoffset:0}}
-    @keyframes introFilled{0%,56%{opacity:0}59%,73%{opacity:1}78%,100%{opacity:0}}
+    @keyframes introFilled{0%,51%{opacity:0}54%,66%{opacity:1}72%,100%{opacity:0}}
     @keyframes introFullLogo{0%,70%{opacity:0;transform:scale(2.02)}75%,100%{opacity:1;transform:scale(2.15)}}
     @media(max-width:560px){.intro-mark{width:clamp(245px,72vw,330px)}.intro-full-logo{width:118%;max-width:86vw}}
     @media(prefers-reduced-motion:reduce){.site-intro,.site-intro::before{animation:none!important}.intro-dashed,.intro-outline,.intro-filled{animation:none!important;opacity:0}.intro-full-logo{animation:none!important;opacity:1;transform:scale(2.15)}}
@@ -312,6 +319,14 @@
   <div class="site-intro" id="site-intro">
     <button class="intro-mark" id="enter-site" type="button" aria-label="进入 NextGen AI 网站">
       <div class="intro-logo-stage" aria-hidden="true">
+        <svg class="intro-guides" viewBox="0 0 500 500" focusable="false">
+          <g class="intro-guide-lines">
+            <path pathLength="1000" d="M0 44H500 M0 260H64 M420 260H500 M0 476H500 M64 0V500 M420 0V500 M0 0L64 44 M500 0L420 44 M0 500L64 476 M500 500L420 476"/>
+            <circle cx="64" cy="44" r="3.5"/><circle cx="420" cy="44" r="3.5"/>
+            <circle cx="64" cy="476" r="3.5"/><circle cx="420" cy="476" r="3.5"/>
+            <circle cx="64" cy="260" r="3"/><circle cx="420" cy="260" r="3"/>
+          </g>
+        </svg>
         <svg class="intro-stage-shape intro-dashed" viewBox="80 70 430 440"><path d="M346.66,109.53h-130.49l-81.61,378.79h102.62l4.48-29.06c3.03-19.67,19.96-34.19,39.86-34.19h0c19.89,0,36.8,14.49,39.86,34.14l4.52,29.1h102.66l-81.9-378.79Z M258.37,351.04l22.12-143.07h1.86l22.23,143.07h-46.2Z" fill="none" stroke="white" pathLength="1000"/></svg>
         <svg class="intro-stage-shape intro-outline" viewBox="80 70 430 440"><path d="M346.66,109.53h-130.49l-81.61,378.79h102.62l4.48-29.06c3.03-19.67,19.96-34.19,39.86-34.19h0c19.89,0,36.8,14.49,39.86,34.14l4.52,29.1h102.66l-81.9-378.79Z M258.37,351.04l22.12-143.07h1.86l22.23,143.07h-46.2Z" fill="none" stroke="white" pathLength="1000"/></svg>
         <svg class="intro-stage-shape intro-filled" viewBox="80 70 430 440"><path d="M346.66,109.53h-130.49l-81.61,378.79h102.62l4.48-29.06c3.03-19.67,19.96-34.19,39.86-34.19h0c19.89,0,36.8,14.49,39.86,34.14l4.52,29.1h102.66l-81.9-378.79Z M258.37,351.04l22.12-143.07h1.86l22.23,143.07h-46.2Z" fill="white" fill-rule="evenodd"/></svg>
