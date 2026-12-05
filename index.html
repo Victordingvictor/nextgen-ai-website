@@ -290,11 +290,6 @@
     .intro-mark{position:relative;z-index:1;width:clamp(260px,32vw,420px);aspect-ratio:1;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;overflow:visible;cursor:pointer}
     .intro-mark:hover{background:transparent;box-shadow:none;transform:scale(1.025)}
     .intro-logo-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:visible}
-    .intro-guides{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none;opacity:0;animation:introGuides 3.2s ease both}
-    .intro-guide-lines{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
-    .intro-guide-lines path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:guideTrace 2.1s cubic-bezier(.2,.7,.2,1) both}
-    
-    
     .intro-stage-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
     .intro-stage-shape path{stroke-linecap:round;stroke-linejoin:round}
     .intro-dashed{opacity:0;animation:introDashed 9.5s ease both}
@@ -303,22 +298,18 @@
     .intro-outline path{stroke-width:4;stroke-dasharray:1000;stroke-dashoffset:1000;animation:introSolidTrace 1.4s ease 4.05s both}
     .intro-filled{opacity:0;animation:introFilled 9.5s ease both}
     .intro-full-logo{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;opacity:0;transform:none;filter:drop-shadow(0 14px 28px rgba(0,70,28,.14));animation:introFullLogo 9.5s ease-in-out both}
-    @keyframes guideTrace{to{stroke-dashoffset:0}}
-    @keyframes guideNodes{to{opacity:.85;transform:scale(1)}}
-    @keyframes introGuides{0%,5%{opacity:0}15%,65%{opacity:.94}100%{opacity:0}}
     @keyframes introDashed{0%,28%{opacity:0}30%,40%{opacity:1}44%,100%{opacity:0}}
     @keyframes introOutline{0%,42%{opacity:0}44%,54%{opacity:1}59%,100%{opacity:0}}
     @keyframes introSolidTrace{to{stroke-dashoffset:0}}
     @keyframes introFilled{0%,57%{opacity:0}60%,68%{opacity:1}74%,100%{opacity:0}}
     @keyframes introFullLogo{0%,68%{opacity:0}78%,100%{opacity:1}}
-    @media(max-width:560px){.intro-mark{width:clamp(245px,72vw,330px)}.intro-full-logo{width:118%;max-width:86vw}}
-    @media(prefers-reduced-motion:reduce){.site-intro,.site-intro::before{animation:none!important}.intro-dashed,.intro-outline,.intro-filled{animation:none!important;opacity:0}.intro-guides,.intro-guide-lines path{animation:none!important;opacity:0}.intro-full-logo{animation:none!important;opacity:1;transform:none}}
+    @media(max-width:560px){.intro-mark{width:clamp(245px,72vw,330px)}}
+    @media(prefers-reduced-motion:reduce){.site-intro,.site-intro::before{animation:none!important}.intro-dashed,.intro-outline,.intro-filled{animation:none!important;opacity:0}.intro-full-logo{animation:none!important;opacity:1;transform:none}}
 
 </style>
 </head>
 <body>
   <div class="site-intro" id="site-intro">
-    <svg class="intro-guides" id="intro-guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="intro-a-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100" style="mask-type:luminance"><rect id="intro-mask-bg" width="100" height="100" fill="white"/><path id="intro-a-cutout-path" d="M346.66,109.53h-130.49l-81.62,378.79h102.63l4.48-29.05c3.03-19.67,19.96-34.19,39.86-34.19,9.94,0,19.14,3.62,26.24,9.7,7.1,6.08,12.09,14.62,13.62,24.44l4.52,29.1h102.66l-81.9-378.79ZM258.37,351.04l22.11-143.07h1.86l22.23,143.07h-46.2Z" fill="black" fill-rule="evenodd"/></mask></defs><path id="intro-ray-source" d="M424.16,256.63c-.57-2.55-.53-4.86.1-6.93.63-2.07,1.8-3.82,3.51-5.25,1.71-1.43,3.9-2.44,6.56-3.03,2.92-.65,5.52-.7,7.82-.15,2.3.54,4.23,1.61,5.78,3.19,1.56,1.59,2.62,3.65,3.18,6.21.47,2.11.3,4.07-.51,5.88-.81,1.8-2.17,3.36-4.1,4.66-1.93,1.31-4.37,2.29-7.32,2.94-2.62.58-4.98.66-7.06.24-2.08-.42-3.81-1.29-5.19-2.61-1.38-1.32-2.31-3.04-2.77-5.15" fill="none" stroke="none"/><g class="intro-guide-lines" id="intro-ray-paths" mask="url(#intro-a-cutout)"></g></svg>
     <button class="intro-mark" id="enter-site" type="button" aria-label="进入 NextGen AI 网站">
       <div class="intro-logo-stage" aria-hidden="true">
 
@@ -451,35 +442,6 @@
     };
     document.getElementById('enter-site').addEventListener('click',enterSite);
     const introReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const introGuideSvg=document.getElementById('intro-guides');
-    const introRayGroup=document.getElementById('intro-ray-paths');
-    const introMaskPath=document.getElementById('intro-a-cutout-path');
-    const introRaySource=document.getElementById('intro-ray-source');
-    const introMaskBg=document.getElementById('intro-mask-bg');
-    const layoutIntroRays=()=>{
-      if(!introGuideSvg||!introRayGroup||!introMaskPath||!introRaySource)return;
-      const width=window.innerWidth,height=window.innerHeight;
-      const artboard=document.getElementById('enter-site').getBoundingClientRect();
-      const scale=artboard.width/595.28;
-      introGuideSvg.setAttribute('viewBox',`0 0 ${width} ${height}`);
-      introMaskBg.setAttribute('width',width);introMaskBg.setAttribute('height',height);
-      introMaskPath.setAttribute('transform',`matrix(${scale} 0 0 ${scale} ${artboard.left} ${artboard.top})`);
-      introRaySource.setAttribute('transform',`matrix(${scale} 0 0 ${scale} ${artboard.left} ${artboard.top})`);
-      const length=introRaySource.getTotalLength(),count=28,cx=width/2,cy=height/2,paths=[];
-      for(let i=0;i<count;i++){
-        const point=introRaySource.getPointAtLength(length*(i+.5)/count);
-        const tx=artboard.left+point.x*scale,ty=artboard.top+point.y*scale;
-        const dx=tx-cx,dy=ty-cy,limits=[];
-        if(dx>0)limits.push((width-cx)/dx);else if(dx<0)limits.push(-cx/dx);
-        if(dy>0)limits.push((height-cy)/dy);else if(dy<0)limits.push(-cy/dy);
-        const t=Math.min(...limits)+.025,sx=cx+dx*t,sy=cy+dy*t;
-        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-        path.setAttribute('pathLength','1000');path.setAttribute('d',`M ${sx} ${sy} L ${tx} ${ty}`);paths.push(path);
-      }
-      introRayGroup.replaceChildren(...paths);
-    };
-    layoutIntroRays();
-    window.addEventListener('resize',layoutIntroRays,{passive:true});
     window.setTimeout(enterSite,introReducedMotion?2200:9500);
 
     const photoStack=document.getElementById('photo-stack');
