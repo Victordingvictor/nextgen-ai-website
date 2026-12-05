@@ -197,6 +197,27 @@
       .tech-logo-track{animation:none!important;margin:0 auto}
       .tech-logo-group[aria-hidden="true"]{display:none}
     }
+
+    /* Hero refinements: larger, clearly varied photo cards and one-line title */
+    .hero-art{overflow:visible}
+    .photo-stack{--orbit-top:142px;--orbit-side:146px;width:min(100%,600px);height:470px;overflow:visible}
+    .photo-orbit-item-one{width:142px;height:128px;--stack-x:-24px;--stack-y:-76px;--stack-r:-11deg;--orbit-x:0px;--orbit-y:calc(var(--orbit-top) * -1);--orbit-r:-8deg;z-index:4}
+    .photo-orbit-item-two{width:188px;height:170px;--stack-x:58px;--stack-y:-10px;--stack-r:7deg;--orbit-x:var(--orbit-side);--orbit-y:0px;--orbit-r:8deg;z-index:3}
+    .photo-orbit-item-three{width:258px;height:232px;--stack-x:0px;--stack-y:66px;--stack-r:5deg;--orbit-x:0px;--orbit-y:var(--orbit-top);--orbit-r:5deg;z-index:1}
+    .photo-orbit-item-four{width:188px;height:170px;--stack-x:-58px;--stack-y:0px;--stack-r:-8deg;--orbit-x:calc(var(--orbit-side) * -1);--orbit-y:0px;--orbit-r:-10deg;z-index:2}
+    @media(min-width:701px){
+      .hero-copy h1{font-size:clamp(42px,4.1vw,56px);line-height:1;letter-spacing:-.04em}
+      .hero-copy h1 .green-word{display:block;white-space:nowrap}
+    }
+    @media(max-width:700px){
+      .photo-stack{--orbit-top:94px;--orbit-side:104px;width:min(100%,390px);height:350px}
+      .photo-orbit-item-one{width:106px;height:96px;--stack-x:-14px;--stack-y:-56px}
+      .photo-orbit-item-two,.photo-orbit-item-four{width:142px;height:128px}
+      .photo-orbit-item-three{width:182px;height:164px;--stack-y:48px}
+      .hero-copy h1{font-size:clamp(27px,7.5vw,46px);line-height:1;letter-spacing:-.04em}
+      .hero-copy h1 .green-word{display:block;white-space:nowrap}
+    }
+
 </style>
 </head>
 <body>
@@ -223,7 +244,7 @@
         <h1><span>让成长的</span><span class="green-word">每一步都有方向。</span></h1>
         <p>从日常课程、放学后的学习陪伴，到每一个重要的升学节点。NextGen AI 与孩子和家庭一起，把眼前的学习走扎实，也为下一步做好准备。</p>
         <div class="actions"><a class="button primary" href="#courses">探索课程 <span class="arrow">↗</span></a><a class="button light" href="#pathways">了解升学规划 <span class="arrow">↗</span></a></div>
-        <div class="hero-index">01 — 04　课程 · 规划 · 陪伴 · 成长</div>
+        
       </div>
       <div class="hero-art" aria-label="NextGen AI 学习照片展示">
         <div class="photo-stack" id="photo-stack" role="group" tabindex="0" aria-label="四张 NextGen AI 学习活动照片，移入可展开并顺时针旋转" aria-expanded="false">
