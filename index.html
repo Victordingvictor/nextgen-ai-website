@@ -269,6 +269,15 @@
     }
     @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.course-card,.course-card::after{transition:none}}
 
+
+    /* Match the home and course section headline sizes */
+    @media(min-width:701px){
+      .hero-copy h1,#courses .section-head h2{font-size:clamp(58px,4.8vw,64px)}
+    }
+    @media(max-width:700px){
+      .hero-copy h1,#courses .section-head h2{font-size:clamp(35px,8vw,45px)}
+    }
+
 </style>
 </head>
 <body>
