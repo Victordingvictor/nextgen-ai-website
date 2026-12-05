@@ -30,7 +30,7 @@
     .navlinks{color:rgba(255,255,255,.92)}
     .navlinks a:hover{color:var(--lime)}
     .nav-cta{background:var(--lime);color:#143d26}
-    .hero{height:100svh;min-height:680px;padding:116px 0 70px;color:#fff;isolation:isolate;background:linear-gradient(125deg,#103a24 0%,#165b32 35%,#258044 68%,#0d4329 100%);background-size:220% 220%;animation:greenGradientFlow 18s ease-in-out infinite alternate}
+    .hero{width:100%;margin:0;padding:116px max(32px,calc((100% - 1240px)/2)) 70px;height:100svh;min-height:680px;color:#fff;isolation:isolate;background:linear-gradient(125deg,#103a24 0%,#165b32 35%,#258044 68%,#0d4329 100%);background-size:220% 220%;animation:greenGradientFlow 18s ease-in-out infinite alternate}
     .hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 28%,rgba(187,239,121,.32),transparent 36%),radial-gradient(ellipse at 15% 84%,rgba(4,31,18,.42),transparent 40%);background-size:140% 140%;animation:greenLightDrift 22s ease-in-out infinite alternate}
     @keyframes greenGradientFlow{0%{background-position:0% 50%}50%{background-position:100% 45%}100%{background-position:8% 60%}}
     @keyframes greenLightDrift{0%{background-position:0% 35%}100%{background-position:100% 70%}}
@@ -39,13 +39,14 @@
     .hero h1 .green-word{color:var(--lime)}
     .hero-copy>p{color:rgba(255,255,255,.84)}
     .hero-index{color:rgba(255,255,255,.66)}
+    .float-label{color:var(--ink)}
     .orbit{border-color:rgba(230,247,210,.34)}
     .orbit:before,.orbit:after{border-color:rgba(230,247,210,.2)}
     .hero-visual{mix-blend-mode:normal;filter:drop-shadow(0 20px 46px rgba(3,28,15,.18))}
     .button.light{color:#fff;border-color:rgba(255,255,255,.72)}
     .button.light:hover{background:rgba(255,255,255,.12)}
-    @media(max-width:900px){.hero{height:auto;min-height:100svh;padding-top:108px}}
-    @media(max-width:560px){.hero{min-height:100svh;padding-top:92px}}
+    @media(max-width:900px){.hero{width:100%;height:auto;min-height:100svh;padding:108px 20px 56px}}
+    @media(max-width:560px){.hero{width:100%;min-height:100svh;padding:92px 18px 48px}}
 
   </style>
 </head>
