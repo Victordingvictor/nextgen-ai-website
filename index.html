@@ -291,7 +291,7 @@
     .intro-mark:hover{background:transparent;box-shadow:none;transform:scale(1.025)}
     .intro-logo-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:visible}
     .intro-guides{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none;opacity:0;animation:introGuides 3.2s ease both}
-    .intro-guide-lines{fill:none;stroke:rgba(255,255,255,.86);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+    .intro-guide-lines{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
     .intro-guide-lines path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:guideTrace 2.1s cubic-bezier(.2,.7,.2,1) both}
     .intro-guide-lines circle{fill:#fff;stroke:none;opacity:0;animation:guideNodes .55s ease 1s both}
     .intro-guide-mobile{display:none}
@@ -305,7 +305,7 @@
     .intro-full-logo{position:absolute;width:118%;max-width:78vw;max-height:86vh;height:auto;object-fit:contain;opacity:0;transform:scale(2.02);filter:drop-shadow(0 14px 28px rgba(0,70,28,.14));animation:introFullLogo 9.5s ease-in-out both}
     @keyframes guideTrace{to{stroke-dashoffset:0}}
     @keyframes guideNodes{to{opacity:.85;transform:scale(1)}}
-    @keyframes introGuides{0%,5%{opacity:0}15%,65%{opacity:.82}100%{opacity:0}}
+    @keyframes introGuides{0%,5%{opacity:0}15%,65%{opacity:.94}100%{opacity:0}}
     @keyframes introDashed{0%,28%{opacity:0}30%,40%{opacity:1}44%,100%{opacity:0}}
     @keyframes introOutline{0%,42%{opacity:0}44%,54%{opacity:1}59%,100%{opacity:0}}
     @keyframes introSolidTrace{to{stroke-dashoffset:0}}
@@ -320,15 +320,22 @@
   <div class="site-intro" id="site-intro">
     <svg class="intro-guides" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <g class="intro-guide-lines intro-guide-desktop">
-        <path pathLength="1000" d="M0 90L425 355"/><path pathLength="1000" d="M0 390L405 460"/><path pathLength="1000" d="M0 820L430 610"/>
-        <path pathLength="1000" d="M180 0L450 345"/><path pathLength="1000" d="M500 0L500 340"/><path pathLength="1000" d="M820 0L550 345"/>
-        <path pathLength="1000" d="M1000 100L575 355"/><path pathLength="1000" d="M1000 430L595 460"/><path pathLength="1000" d="M1000 820L570 610"/>
-        <path pathLength="1000" d="M160 1000L430 625"/><path pathLength="1000" d="M500 1000L500 640"/><path pathLength="1000" d="M840 1000L570 625"/>
-        <circle cx="425" cy="355" r="3.5"/><circle cx="405" cy="460" r="3"/><circle cx="430" cy="610" r="3.5"/><circle cx="450" cy="345" r="3"/><circle cx="500" cy="340" r="3"/><circle cx="550" cy="345" r="3"/><circle cx="575" cy="355" r="3.5"/><circle cx="595" cy="460" r="3"/><circle cx="570" cy="610" r="3.5"/><circle cx="430" cy="625" r="3"/><circle cx="500" cy="640" r="3"/><circle cx="570" cy="625" r="3"/>
+        <path pathLength="1000" d="M0 70L450 345"/><path pathLength="1000" d="M180 0L425 355"/><path pathLength="1000" d="M500 0L500 340"/><path pathLength="1000" d="M820 0L575 355"/><path pathLength="1000" d="M1000 60L550 345"/>
+        <path pathLength="1000" d="M0 300L410 430"/><path pathLength="1000" d="M0 500L405 485"/><path pathLength="1000" d="M0 760L420 570"/>
+        <path pathLength="1000" d="M1000 280L590 430"/><path pathLength="1000" d="M1000 510L595 485"/><path pathLength="1000" d="M1000 780L580 570"/>
+        <path pathLength="1000" d="M80 1000L430 625"/><path pathLength="1000" d="M330 1000L485 625"/><path pathLength="1000" d="M670 1000L515 625"/><path pathLength="1000" d="M920 1000L570 625"/>
+        <circle cx="450" cy="345" r="3.5"/><circle cx="425" cy="355" r="3"/><circle cx="500" cy="340" r="3.5"/><circle cx="575" cy="355" r="3"/><circle cx="550" cy="345" r="3.5"/>
+        <circle cx="410" cy="430" r="3"/><circle cx="405" cy="485" r="3"/><circle cx="420" cy="570" r="3"/><circle cx="590" cy="430" r="3"/><circle cx="595" cy="485" r="3"/><circle cx="580" cy="570" r="3"/>
+        <circle cx="430" cy="625" r="3.5"/><circle cx="485" cy="625" r="3"/><circle cx="515" cy="625" r="3"/><circle cx="570" cy="625" r="3.5"/>
       </g>
       <g class="intro-guide-lines intro-guide-mobile">
-        <path pathLength="1000" d="M0 100L310 385"/><path pathLength="1000" d="M0 500L295 500"/><path pathLength="1000" d="M0 900L320 615"/><path pathLength="1000" d="M160 0L390 380"/><path pathLength="1000" d="M500 0L500 370"/><path pathLength="1000" d="M840 0L610 380"/><path pathLength="1000" d="M1000 100L690 385"/><path pathLength="1000" d="M1000 500L705 500"/><path pathLength="1000" d="M1000 900L680 615"/><path pathLength="1000" d="M160 1000L390 620"/><path pathLength="1000" d="M500 1000L500 630"/><path pathLength="1000" d="M840 1000L610 620"/>
-        <circle cx="310" cy="385" r="3.5"/><circle cx="295" cy="500" r="3"/><circle cx="320" cy="615" r="3.5"/><circle cx="390" cy="380" r="3"/><circle cx="500" cy="370" r="3"/><circle cx="610" cy="380" r="3"/><circle cx="690" cy="385" r="3.5"/><circle cx="705" cy="500" r="3"/><circle cx="680" cy="615" r="3.5"/><circle cx="390" cy="620" r="3"/><circle cx="500" cy="630" r="3"/><circle cx="610" cy="620" r="3"/>
+        <path pathLength="1000" d="M0 60L390 380"/><path pathLength="1000" d="M180 0L310 385"/><path pathLength="1000" d="M500 0L500 370"/><path pathLength="1000" d="M820 0L690 385"/><path pathLength="1000" d="M1000 60L610 380"/>
+        <path pathLength="1000" d="M0 300L300 445"/><path pathLength="1000" d="M0 500L295 500"/><path pathLength="1000" d="M0 760L310 555"/>
+        <path pathLength="1000" d="M1000 300L700 445"/><path pathLength="1000" d="M1000 500L705 500"/><path pathLength="1000" d="M1000 760L690 555"/>
+        <path pathLength="1000" d="M80 1000L330 620"/><path pathLength="1000" d="M330 1000L485 625"/><path pathLength="1000" d="M670 1000L515 625"/><path pathLength="1000" d="M920 1000L670 620"/>
+        <circle cx="390" cy="380" r="3.5"/><circle cx="310" cy="385" r="3"/><circle cx="500" cy="370" r="3.5"/><circle cx="690" cy="385" r="3"/><circle cx="610" cy="380" r="3.5"/>
+        <circle cx="300" cy="445" r="3"/><circle cx="295" cy="500" r="3"/><circle cx="310" cy="555" r="3"/><circle cx="700" cy="445" r="3"/><circle cx="705" cy="500" r="3"/><circle cx="690" cy="555" r="3"/>
+        <circle cx="330" cy="620" r="3.5"/><circle cx="485" cy="625" r="3"/><circle cx="515" cy="625" r="3"/><circle cx="670" cy="620" r="3.5"/>
       </g>
     </svg>
     <button class="intro-mark" id="enter-site" type="button" aria-label="进入 NextGen AI 网站">
