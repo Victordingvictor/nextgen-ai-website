@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>if(new URLSearchParams(location.search).get('home')==='classic')document.documentElement.classList.add('classic-home');</script>
 <script>
 (()=>{let skip=!!location.hash&&location.hash!=='#top';try{skip=skip||localStorage.getItem('ngai-intro-seen')==='1'}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)skip=true;if(skip)document.documentElement.classList.add('skip-intro');})();
 </script>
@@ -446,6 +447,28 @@ html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-dela
 .has-admission #detail-summary{line-height:1.75;color:#526359}
 .has-admission .detail-section p{line-height:1.65}
 @media(max-width:700px){.poster-dialog-inner.has-admission{padding:16px}.has-admission .detail-layout{grid-template-columns:1fr;gap:14px}.has-admission .detail-gallery{position:static}.has-admission .detail-gallery #poster-full{max-height:45dvh}.has-admission .detail-copy{padding:0}}
+
+/* Experimental editorial landing. The original hero remains available with ?home=classic. */
+:root{--sans:"Figtree","PingFang SC","Microsoft YaHei",sans-serif;--serif:var(--sans)}
+html,body,button,input,select,textarea{font-family:var(--sans)}
+.editorial-landing{padding:0;background:#f8f8f5;color:#151715}
+.editorial-inner{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,5vw,72px) 0 26px}
+.editorial-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,8vw,120px);align-items:start}
+.editorial-visual{width:min(100%,390px)}
+.editorial-visual img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:3px}
+.editorial-caption,.editorial-kicker{font-size:11px;letter-spacing:.12em;font-weight:700}
+.editorial-caption{display:block;color:#656a63;margin-top:12px}
+.editorial-kicker{color:#28713c;margin-bottom:12px}
+.editorial-intro h1{font-size:clamp(28px,3.1vw,46px);line-height:1.12;letter-spacing:-.045em;margin:0;font-weight:700}
+.editorial-intro p{max-width:530px;font-size:clamp(14px,1.3vw,17px);line-height:1.75;color:#555d56;margin:14px 0 20px}
+.editorial-type{font-size:clamp(90px,25vw,360px);font-weight:800;letter-spacing:-.09em;line-height:.82;align-self:flex-end;white-space:nowrap;margin:30px .07em 0 0}
+.editorial-type span{display:inline-block;font-size:.105em;letter-spacing:0;vertical-align:top;margin:.15em 0 0 .35em}
+.editorial-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #cdd1c9;padding-top:14px;margin-top:20px;font-size:13px;font-weight:600}
+.editorial-bottom a,.classic-switch{color:#536358;text-decoration:underline;text-underline-offset:3px}
+html:not(.classic-home) main>.hero{display:none}
+html.classic-home .editorial-landing{display:none}
+.classic-switch{display:inline-block;font-size:12px;margin-bottom:18px}
+@media(max-width:700px){.editorial-inner{min-height:auto;padding:28px 0 20px}.editorial-top{grid-template-columns:1fr;gap:24px}.editorial-visual{width:min(100%,320px)}.editorial-type{font-size:24vw;margin-top:30px}.editorial-bottom{font-size:11px}}
 </style>
 </head>
 <body>
@@ -469,8 +492,28 @@ html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-dela
     </div>
   </header>
   <main id="top">
+    <section class="editorial-landing" aria-label="NextGen AI Landing Page">
+      <div class="wrap editorial-inner">
+        <div class="editorial-top">
+          <div class="editorial-visual">
+            <img src="assets/poster-elements/landing%20page.jpg" alt="NextGen AI STEAM 夏令营活动场景" fetchpriority="high">
+            <span class="editorial-caption">01 / STEAM AI SUMMER CAMP</span>
+          </div>
+          <div class="editorial-intro">
+            <div class="editorial-kicker">NEXTGEN AI EDUCATION</div>
+            <h1>让成长的每一步都有方向。</h1>
+            <p>从学科课程、科创实践到冬夏令营、游学研学与升学规划，NextGen AI 陪伴孩子探索兴趣，建立能力。</p>
+            <div class="actions"><a class="button primary" href="#courses">探索课程 <span aria-hidden="true">↗</span></a><a class="button light" href="#pathways">升学规划 <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+        <div class="editorial-type" aria-hidden="true">NGAI<span>01</span></div>
+        <div class="editorial-bottom"><span>Next Generation is Alpha</span><a href="?home=classic#top">切换原版首页 ↗</a></div>
+      </div>
+    </section>
+
     <div class="wrap hero">
       <div class="hero-copy">
+        <a class="classic-switch" href="?home=editorial#top">切换 Landing Page ↗</a>
         <div class="eyebrow">Learning for what comes next</div>
         <h1><span>让成长的</span><span class="green-word">每一步都有方向。</span></h1>
         <p>从日常课程、放学后的学习陪伴，到每一个重要的升学节点。NextGen AI 与孩子和家庭一起，把眼前的学习走扎实，也为下一步做好准备。</p>
