@@ -10,6 +10,30 @@ html.skip-intro body{overflow:auto!important}
 html.skip-intro body>header,html.skip-intro body>main{visibility:visible!important}
 html:not(.skip-intro) .intro-dashed,html:not(.skip-intro) .intro-outline,html:not(.skip-intro) .intro-filled,html:not(.skip-intro) .intro-full-logo{animation-duration:5s}
 html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-delay:2.13s}
+
+/* Course folders */
+.folder-entry[data-category="trip"]{--folder-color:#a33ce4;--folder-glow:#e16aff}
+.folder-entry[data-category="seasonal"]{--folder-color:#00a99b;--folder-glow:#60dec9}
+.folder-grid{margin-inline:-20px;padding:38px 20px 40px;scroll-padding-inline:20px}
+.folder-entry{overflow:visible;border:1px solid color-mix(in srgb,var(--folder-color) 12%,white);
+ background:linear-gradient(140deg,rgba(255,255,255,.78),transparent 48%),linear-gradient(150deg,color-mix(in srgb,var(--folder-color) 17%,white),#fff 56%,color-mix(in srgb,var(--folder-color) 12%,white));
+ box-shadow:0 9px 23px -14px rgba(31,65,45,.23),0 22px 40px -28px rgba(31,65,45,.20),inset 0 1px 0 white}
+.folder-entry::before{left:20px;top:-22px;width:44%;height:42px;border:0;border-radius:15px 15px 0 0;
+ clip-path:polygon(0 100%,0 32%,3% 15%,10% 3%,18% 0,72% 0,80% 5%,86% 18%,94% 39%,100% 48%,100% 100%);
+ background:linear-gradient(125deg,var(--folder-color),var(--folder-glow));box-shadow:none}
+.folder-entry::after{content:none}
+.folder-entry:hover,.folder-entry:focus-visible{box-shadow:0 14px 30px -16px rgba(31,65,45,.28),0 26px 45px -30px rgba(31,65,45,.22),inset 0 1px 0 white}
+@media(max-width:700px){.folder-entry::before{left:17px;top:-19px;height:37px}}
+/* Admissions service posters */
+.admission-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.admission-card{min-width:0;border:1px solid #dce6d9;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 28px -20px #36523c55}
+.admission-card .poster-open{width:100%;height:100%;display:flex;flex-direction:column;text-align:left}
+.admission-card .poster-image{display:block;width:100%;aspect-ratio:595/842;background:#f5f7f2;overflow:hidden}
+.admission-card .poster-image img{width:100%;height:100%;object-fit:contain;display:block}
+.admission-card .poster-info{display:flex;flex-direction:column;gap:8px;padding:15px;flex:1}
+.admission-card .poster-info strong{font-size:17px}
+@media(max-width:950px){.admission-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.admission-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admission-card .poster-info{padding:10px}.admission-card .poster-info strong{font-size:14px}}
 </style>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -510,11 +534,12 @@ html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-dela
     <section class="pathways" id="pathways">
       <div class="wrap">
         <div class="path-intro"><div class="section-head"><div class="eyebrow">Academic pathways</div><h2>每一次升学，<br>都可以提前规划。</h2><p>从孩子即将面对的阶段出发，梳理目标、选择与准备节奏。</p></div><div class="path-note">升学规划覆盖幼升小、小升初、初升高与大学申请。我们根据学生所处阶段和家庭需求，提供相应的规划与申请支持。</div></div>
-        <div class="path-grid">
-          <article class="path-card"><span class="path-step">STEP 01</span><span class="path-arrow">↗</span><h3>幼升小</h3><p>了解入学阶段与家庭关注点，梳理适合孩子的准备方向。</p></article>
-          <article class="path-card"><span class="path-step">STEP 02</span><span class="path-arrow">↗</span><h3>小升初</h3><p>结合学生特点与目标学校，规划过渡阶段的学习和申请准备。</p></article>
-          <article class="path-card"><span class="path-step">STEP 03</span><span class="path-arrow">↗</span><h3>初升高</h3><p>围绕高中选择、学业发展与申请节点，制定阶段性计划。</p></article>
-          <article class="path-card"><span class="path-step">STEP 04</span><span class="path-arrow">↗</span><h3>大学申请</h3><p>提供选校规划、申请材料与申请流程方面的支持。</p></article>
+        <div class="admission-grid">
+<article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-1.png" alt="我们的服务介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>我们的服务</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
+<article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-2.png" alt="国际课程辅导介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>国际课程辅导</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
+<article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-3.png" alt="学校申请介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>学校申请</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
+<article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-4.png" alt="陪伴式升学服务介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>陪伴式升学服务</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
+<article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-5.png" alt="五大旗舰赛道咨询介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>五大旗舰赛道咨询</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
         </div>
       </div>
     </section>
@@ -682,6 +707,7 @@ document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('cli
  opener=btn;
  const img=btn.querySelector('img'),file=decodeURIComponent(img.getAttribute('src').split('/').pop()),detail=courseDetails[file]||{};
  title.textContent=detail.title||btn.querySelector('strong').textContent;
+ dialog.querySelector('.detail-copy a').textContent=btn.dataset.detailKind==='admission'?'咨询升学规划 ↗':'咨询课程 ↗';
  images=detail.images?.length?detail.images:[file];
  imageLabels=detail.imageLabels||images.map((_,i)=>i===0?'课程海报':'图片 '+(i+1));
  summary.textContent=detail.summary||'';summary.hidden=!detail.summary;
