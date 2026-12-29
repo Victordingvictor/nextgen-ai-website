@@ -847,7 +847,7 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
 @media(max-width:650px){.hk-event-content{grid-template-columns:1fr;gap:12px}.hk-event-dialog{padding:14px}.hk-event-content img{max-height:52dvh}}
 </style>
 <script>
-(()=>{const d=document.querySelector('.hk-event-dialog'),b=document.getElementById('hk-activity-open');b.addEventListener('click',()=>d.showModal());d.querySelector('.hk-event-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.querySelector('a').addEventListener('click',()=>d.close())})();
+(()=>{const d=document.querySelector('.hk-event-dialog'),b=document.getElementById('hk-activity-open');const cursor=document.querySelector('.custom-cursor');b.addEventListener('click',()=>{d.showModal();if(cursor)d.appendChild(cursor)});d.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)});d.querySelector('.hk-event-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.querySelector('a').addEventListener('click',()=>d.close())})();
 </script>
 </body>
 </html>
