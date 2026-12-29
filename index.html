@@ -804,5 +804,42 @@ dialog.querySelector('a').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor);full.removeAttribute('src');opener?.focus({preventScroll:true});});
 })();
 </script>
+<aside class="activity-float" aria-label="近期活动">
+<button type="button" class="activity-launch" aria-expanded="false" aria-controls="activity-panel">近期活动 <span aria-hidden="true">↗</span></button>
+<div class="activity-panel" id="activity-panel" hidden>
+<div class="activity-head"><strong>近期活动</strong><button type="button" class="activity-close" aria-label="收起近期活动">×</button></div>
+<button type="button" class="activity-item" data-poster="camp-winter-2027.png">冬季创意写作营 <span>↗</span></button>
+<button type="button" class="activity-item" data-poster="creative-ai-prompt-kids.png">儿童 AI Prompt 启蒙班 <span>↗</span></button>
+<button type="button" class="activity-item" data-poster="camp-summer-uci.png">UCI 夏令营 <span>↗</span></button>
+<a href="#courses" class="activity-all">查看全部课程 ↗</a>
+</div></aside>
+<style>
+.activity-float{position:fixed;right:clamp(14px,2vw,30px);bottom:clamp(14px,2vw,30px);z-index:50;font-family:var(--sans);color:#18251b}
+.activity-launch,.activity-close,.activity-item{font:inherit;cursor:pointer}
+.activity-launch{background:#16a637;color:#fff;border:0;border-radius:999px;padding:12px 19px;font-weight:700;box-shadow:0 5px 20px #123b2926}
+.activity-panel{width:min(290px,calc(100vw - 28px));background:#fff;border:1px solid #dce8dc;border-radius:18px;padding:17px;box-shadow:0 8px 32px #123b2926}
+.activity-panel[hidden],.activity-launch[hidden]{display:none!important}
+.activity-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:18px}
+.activity-close{border:0;background:#eef5ee;border-radius:50%;width:28px;height:28px;font-size:20px;line-height:1}
+.activity-item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:11px 0;border:0;border-top:1px solid #e4ebe4;background:transparent;text-align:left;font-size:14px;color:inherit}
+.activity-item span,.activity-all{color:#168333}.activity-all{display:inline-block;font-size:13px;font-weight:700;margin-top:8px}
+@media(max-width:700px){.activity-panel{width:min(260px,calc(100vw - 28px))}}
+</style>
+<script>
+(()=>{
+ const root=document.querySelector('.activity-float'),launch=root.querySelector('.activity-launch'),panel=root.querySelector('.activity-panel');
+ function open(show,focus=false){panel.hidden=!show;launch.hidden=show;launch.setAttribute('aria-expanded',String(show));if(focus)(show?root.querySelector('.activity-close'):launch).focus()}
+ let closed=false;try{closed=sessionStorage.getItem('ngai-activity-closed')==='1'}catch(e){}
+ open(!closed&&matchMedia('(min-width: 901px)').matches);
+ launch.addEventListener('click',()=>open(true,true));
+ root.querySelector('.activity-close').addEventListener('click',()=>{open(false,true);try{sessionStorage.setItem('ngai-activity-closed','1')}catch(e){}});
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)root.querySelector('.activity-close').click()});
+ root.querySelector('.activity-all').addEventListener('click',()=>open(false));
+ root.querySelectorAll('[data-poster]').forEach(b=>b.addEventListener('click',()=>{
+   const img=Array.from(document.querySelectorAll('.poster-open img')).find(i=>i.getAttribute('src')?.split('/').pop()===b.dataset.poster);
+   if(img){open(false);img.closest('button').click()}
+ }));
+})();
+</script>
 </body>
 </html>
