@@ -808,7 +808,7 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
 <button type="button" class="activity-launch" aria-expanded="false" aria-controls="activity-panel">近期活动 <span aria-hidden="true">↗</span></button>
 <div class="activity-panel" id="activity-panel" hidden>
 <div class="activity-head"><strong>近期活动</strong><button type="button" class="activity-close" aria-label="收起近期活动">×</button></div>
-<button type="button" class="activity-feature" id="hk-activity-open"><img src="assets/poster-elements/NGAI%20HK%20Application%20Poster.jpg" alt="" loading="lazy"><span><strong>香港升学交流会</strong><small>2027.01.02 · 13:00–15:00</small><b>查看海报 ↗</b></span></button>
+<button type="button" class="activity-feature" id="hk-activity-open" aria-label="查看香港升学交流会海报"><img src="assets/poster-elements/NGAI%20HK%20Application%20Poster.jpg" alt="Next Gen AI 香港升学交流会海报" loading="eager"><span><strong>香港升学交流会</strong><small>2027.01.02 · 13:00–15:00</small><b>查看海报 ↗</b></span></button>
 </div></aside>
 <style>
 .activity-float{position:fixed;right:clamp(14px,2vw,30px);bottom:clamp(14px,2vw,30px);z-index:50;font-family:var(--sans);color:#18251b}
@@ -827,7 +827,7 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
  const root=document.querySelector('.activity-float'),launch=root.querySelector('.activity-launch'),panel=root.querySelector('.activity-panel');
  function open(show,focus=false){panel.hidden=!show;launch.hidden=show;launch.setAttribute('aria-expanded',String(show));if(focus)(show?root.querySelector('.activity-close'):launch).focus()}
  let closed=false;try{closed=sessionStorage.getItem('ngai-activity-closed')==='1'}catch(e){}
- open(!closed&&matchMedia('(min-width: 901px)').matches);
+ open(!closed);
  launch.addEventListener('click',()=>open(true,true));
  root.querySelector('.activity-close').addEventListener('click',()=>{open(false,true);try{sessionStorage.setItem('ngai-activity-closed','1')}catch(e){}});
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)root.querySelector('.activity-close').click()});
@@ -849,5 +849,18 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
 <script>
 (()=>{const d=document.querySelector('.hk-event-dialog'),b=document.getElementById('hk-activity-open');const cursor=document.querySelector('.custom-cursor');b.addEventListener('click',()=>{d.showModal();if(cursor)d.appendChild(cursor)});d.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)});d.querySelector('.hk-event-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.querySelector('a').addEventListener('click',()=>d.close())})();
 </script>
+<style>
+.activity-launch{background:#f47716;color:#fff;box-shadow:0 5px 20px #ef73184d}
+.activity-panel{width:min(260px,calc(100vw - 28px));padding:12px;border:2px solid #f47716;background:#fff;box-shadow:0 8px 28px #9b450b38;animation:activity-bounce .65s ease-in-out 3}
+.activity-head{color:#b64c08;margin:0 0 8px;font-size:16px}
+.activity-close{background:#fff0df;color:#a94409;cursor:pointer}
+.activity-feature{display:block;padding:0;margin:0;background:#fff5e8;border-radius:10px;overflow:hidden}
+.activity-feature img{display:block;width:100%;height:auto;max-height:48dvh;object-fit:contain;border-radius:0;background:white}
+.activity-feature span{display:grid;gap:3px;padding:9px;color:#572b12}
+.activity-feature b{color:#b64c08}.activity-feature strong{font-size:16px}
+@keyframes activity-bounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}70%{transform:translateY(0)}85%{transform:translateY(-2px)}}
+@media(max-width:700px){.activity-panel{width:min(175px,calc(100vw - 28px));padding:8px}.activity-feature strong{font-size:13px}.activity-feature small,.activity-feature b{font-size:10px}.activity-feature span{padding:6px}}
+@media(prefers-reduced-motion:reduce){.activity-panel{animation:none}}
+</style>
 </body>
 </html>
