@@ -687,9 +687,15 @@ html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-dela
 const folders=document.getElementById('course-folders'),grid=document.querySelector('.poster-grid'),bar=document.getElementById('category-bar'),heading=document.getElementById('category-title'),cards=[...grid.querySelectorAll('.poster-card')],entries=[...folders.querySelectorAll('button')],dialog=document.getElementById('poster-dialog'),full=document.getElementById('poster-full'),title=document.getElementById('poster-title'),cursor=document.querySelector('.custom-cursor');
 const labels={academic:'学科课程',creative:'科创课程',camp:'冬夏令营',trip:'游学研学',seasonal:'节日主题'};
 let opener=null,active=null;
+const tripPriority=['camp-summer-5university-tour.png','camp-summer-uci.png','camp-future-leader-HK.png','camp-taiwan.png','camp-hk-kcl-math.png','camp-vancouver.png'];
 function render(){
  const match=location.hash.match(/^#courses\/(academic|creative|camp|trip|seasonal)$/);
  active=match?match[1]:null;
+ cards.forEach(c=>{
+   const file=decodeURIComponent(c.querySelector('img').getAttribute('src').split('/').pop());
+   const rank=tripPriority.indexOf(file);
+   c.style.order=active==='trip'&&rank>=0?String(rank-6):'';
+ });
  folders.hidden=!!active;grid.hidden=!active;bar.hidden=!active;
  if(active){heading.textContent=labels[active];cards.forEach(c=>c.hidden=!c.dataset.categories.split(' ').includes(active));}
  else cards.forEach(c=>c.hidden=true);
