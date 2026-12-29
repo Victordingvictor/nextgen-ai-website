@@ -892,5 +892,20 @@ main>.hero.wrap .single-hero-art::after{content:"";position:absolute;inset:0;bac
  }
 })();
 </script>
+<style>
+html.classic-home main>.hero.wrap{
+ min-height:calc(100vh - 83px);
+ min-height:calc(100svh - 83px);
+ background:#fff;
+}
+html.classic-home main>.hero.wrap .single-hero-art{left:auto;right:0;width:95%}
+@media(max-width:560px){
+ html.classic-home main>.hero.wrap{
+  min-height:calc(100vh - 71px);
+  min-height:calc(100svh - 71px);
+ }
+ html.classic-home main>.hero.wrap .single-hero-art{width:100%}
+}
+</style>
 </body>
 </html>
