@@ -332,6 +332,27 @@
 @media(max-width:650px){.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster-info{padding:12px}.poster-info strong{font-size:15px}.poster-filters{gap:7px}.poster-filters button{padding:9px 13px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.poster-card{transition:none}}
 </style>
+<style>
+.folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
+.folder-entry{font:inherit;text-align:left;cursor:pointer;color:inherit;width:100%;min-width:0}
+.folder-entry .course-num,.folder-entry .course-icon,.folder-title,.folder-description{display:block}
+.folder-entry .course-icon{display:grid}
+.folder-title{font-size:22px;font-weight:700;margin-bottom:10px}
+.folder-description{font-size:14px;line-height:1.65;color:var(--muted)}
+.category-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 24px}
+.category-bar button{font:inherit;border:1px solid #cddbd0;border-radius:999px;background:white;color:#205c32;padding:10px 17px;cursor:pointer}
+.category-bar h3{margin:0;font-size:26px}
+[hidden]{display:none!important}
+.poster-dialog{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:20px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:auto}
+.poster-dialog[open]{display:flex;align-items:center;justify-content:center}
+.poster-dialog-inner{position:relative;width:min(580px,100%);max-height:94dvh;overflow:auto;background:white;border-radius:24px;padding:18px;color:#17251b;box-shadow:0 25px 80px #0004}
+.poster-dialog-inner img{max-height:72dvh;width:100%;object-fit:contain}
+.poster-close{position:relative;top:auto;float:none;display:block;margin:0 0 10px auto}
+.poster-dialog::backdrop{background:rgba(10,25,15,.65);backdrop-filter:blur(5px)}
+.poster-dialog .custom-cursor{position:fixed;z-index:2147483647;pointer-events:none}
+@media(max-width:900px){.folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}}
+@media(max-width:560px){.folder-grid{grid-template-columns:1fr;gap:28px}.folder-entry{min-height:230px}.poster-dialog{padding:10px}}
+</style>
 </head>
 <body>
   <div class="site-intro" id="site-intro">
@@ -377,8 +398,9 @@
 
     <section class="courses" id="courses"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">Explore learning</div><h2>好奇心，<br>可以长成很多样子。</h2></div><p>从日常学科到科创实践、冬夏令营与游学体验，按兴趣浏览课程和活动。</p></div>
-<div class="poster-filters" role="group" aria-label="课程分类"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="academic" aria-pressed="false">学科课程</button><button type="button" data-filter="creative" aria-pressed="false">科创课程</button><button type="button" data-filter="camp" aria-pressed="false">冬夏令营</button><button type="button" data-filter="trip" aria-pressed="false">游学研学</button><button type="button" data-filter="seasonal" aria-pressed="false">节日活动</button></div>
-<div class="poster-grid"><article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看英语学习之旅海报"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-english-journey.png" alt="英语学习之旅海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>英语学习之旅</strong><span class="poster-link">查看海报 ↗</span></span></button></article>
+<div class="folder-grid" id="course-folders"><button type="button" class="course-card folder-entry" data-category="academic"><span><span class="course-num">01 / ACADEMIC</span><span class="course-icon">文</span><span class="folder-title">学科课程</span><span class="folder-description">英语、数学与财经等学科学习。</span></span><span class="course-foot"><span>浏览海报</span><span class="arrow">↗</span></span></button><button type="button" class="course-card folder-entry" data-category="creative"><span><span class="course-num">02 / CREATIVE</span><span class="course-icon">✦</span><span class="folder-title">科创课程</span><span class="folder-description">探索 AI、科学创作与数字实践。</span></span><span class="course-foot"><span>浏览海报</span><span class="arrow">↗</span></span></button><button type="button" class="course-card folder-entry" data-category="camp"><span><span class="course-num">03 / CAMPS</span><span class="course-icon">✳</span><span class="folder-title">冬夏令营</span><span class="folder-description">假期营队、校园参访与游学研学。</span></span><span class="course-foot"><span>浏览海报</span><span class="arrow">↗</span></span></button><button type="button" class="course-card folder-entry" data-category="seasonal"><span><span class="course-num">04 / SEASONAL</span><span class="course-icon">Aa</span><span class="folder-title">节日主题</span><span class="folder-description">在节日里体验故事、文化与创意活动。</span></span><span class="course-foot"><span>浏览海报</span><span class="arrow">↗</span></span></button></div>
+<div class="category-bar" id="category-bar" hidden><button type="button" id="back-folders">← 返回课程分类</button><h3 id="category-title" tabindex="-1"></h3></div>
+<div class="poster-grid" hidden><article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看英语学习之旅海报"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-english-journey.png" alt="英语学习之旅海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>英语学习之旅</strong><span class="poster-link">查看海报 ↗</span></span></button></article>
 <article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看英语语言课程海报"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-english.png" alt="英语语言课程海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>英语语言课程</strong><span class="poster-link">查看海报 ↗</span></span></button></article>
 <article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看儿童财经素养海报"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-finance-literacy.png" alt="儿童财经素养海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>儿童财经素养</strong><span class="poster-link">查看海报 ↗</span></span></button></article>
 <article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看儿童金钱管理海报"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-finance-money-skills.png" alt="儿童金钱管理海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>儿童金钱管理</strong><span class="poster-link">查看海报 ↗</span></span></button></article>
@@ -411,7 +433,7 @@
 <article class="poster-card" data-categories="seasonal"><button type="button" class="poster-open" aria-label="查看2026 儿童万圣节巡游海报"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/seasonal-halloween-2026.png" alt="2026 儿童万圣节巡游海报"></span><span class="poster-info"><span class="poster-tag">节日活动</span><strong>2026 儿童万圣节巡游</strong><span class="poster-link">查看海报 ↗</span></span></button></article>
 <article class="poster-card" data-categories="seasonal"><button type="button" class="poster-open" aria-label="查看2026 感恩节英语故事会海报"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/seasonal-thanksgiving-2026.png" alt="2026 感恩节英语故事会海报"></span><span class="poster-info"><span class="poster-tag">节日活动</span><strong>2026 感恩节英语故事会</strong><span class="poster-link">查看海报 ↗</span></span></button></article></div>
 </div></section>
-<dialog class="poster-dialog" id="poster-dialog"><button class="poster-close" type="button" aria-label="关闭海报">×</button><div class="poster-dialog-inner"><img id="poster-full" alt=""><div class="poster-dialog-footer"><strong id="poster-title"></strong><a class="button primary" href="#contact">咨询课程 ↗</a></div></div></dialog>
+<dialog class="poster-dialog" id="poster-dialog"><div class="poster-dialog-inner"><button class="poster-close" type="button" aria-label="关闭海报">×</button><img id="poster-full" alt=""><div class="poster-dialog-footer"><strong id="poster-title"></strong><a class="button primary" href="#contact">咨询课程 ↗</a></div></div></dialog>
 
     <section class="pathways" id="pathways">
       <div class="wrap">
@@ -544,13 +566,26 @@
 </script>
 
 <script>
-(()=>{const filters=[...document.querySelectorAll('.poster-filters button')],cards=[...document.querySelectorAll('.poster-card')],dialog=document.getElementById('poster-dialog'),full=document.getElementById('poster-full'),title=document.getElementById('poster-title');let opener;
-filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));cards.forEach(c=>c.hidden=btn.dataset.filter!=='all'&&!c.dataset.categories.split(' ').includes(btn.dataset.filter));}));
-document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('click',()=>{opener=btn;const img=btn.querySelector('img');full.src=img.src;full.alt=img.alt;title.textContent=btn.querySelector('strong').textContent;dialog.showModal();}));
+(()=>{
+const folders=document.getElementById('course-folders'),grid=document.querySelector('.poster-grid'),bar=document.getElementById('category-bar'),heading=document.getElementById('category-title'),cards=[...grid.querySelectorAll('.poster-card')],entries=[...folders.querySelectorAll('button')],dialog=document.getElementById('poster-dialog'),full=document.getElementById('poster-full'),title=document.getElementById('poster-title'),cursor=document.querySelector('.custom-cursor');
+const labels={academic:'学科课程',creative:'科创课程',camp:'冬夏令营',seasonal:'节日主题'};
+let opener=null,active=null;
+function render(){
+ const match=location.hash.match(/^#courses\/(academic|creative|camp|seasonal)$/);
+ active=match?match[1]:null;
+ folders.hidden=!!active;grid.hidden=!active;bar.hidden=!active;
+ if(active){heading.textContent=labels[active];cards.forEach(c=>c.hidden=!c.dataset.categories.split(' ').includes(active));}
+ else cards.forEach(c=>c.hidden=true);
+}
+entries.forEach(b=>b.addEventListener('click',()=>{location.hash='courses/'+b.dataset.category;}));
+document.getElementById('back-folders').addEventListener('click',()=>{location.hash='courses';});
+window.addEventListener('hashchange',()=>{render();if(location.hash.startsWith('#courses/')){document.getElementById('courses').scrollIntoView({behavior:'smooth'});heading.focus({preventScroll:true});}else if(location.hash==='#courses'){document.getElementById('courses').scrollIntoView({behavior:'smooth'});}});
+render();
+document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('click',()=>{opener=btn;const img=btn.querySelector('img');full.src=img.src;full.alt=img.alt;title.textContent=btn.querySelector('strong').textContent;dialog.showModal();if(cursor)dialog.appendChild(cursor);}));
 dialog.querySelector('.poster-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 dialog.querySelector('a').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('close',()=>{full.removeAttribute('src');opener?.focus({preventScroll:true});});
+dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor);full.removeAttribute('src');opener?.focus({preventScroll:true});});
 })();
 </script>
 </body>
