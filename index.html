@@ -469,6 +469,13 @@ html:not(.classic-home) main>.hero{display:none}
 html.classic-home .editorial-landing{display:none}
 .classic-switch{display:inline-block;font-size:12px;margin-bottom:18px}
 @media(max-width:700px){.editorial-inner{min-height:auto;padding:28px 0 20px}.editorial-top{grid-template-columns:1fr;gap:24px}.editorial-visual{width:min(100%,320px)}.editorial-type{font-size:24vw;margin-top:30px}.editorial-bottom{font-size:11px}}
+
+.editorial-landing{background:#fff}
+.editorial-visual{display:flex;align-items:center;justify-content:flex-start;width:min(100%,390px);height:clamp(210px,24vw,330px)}
+.editorial-photo-mark{display:block;height:100%;width:auto;max-width:100%;overflow:visible}
+.editorial-type .brand-green{color:#16a637;display:inline;font-size:inherit;margin:0;letter-spacing:inherit;vertical-align:baseline}
+.editorial-mini-a{display:inline-block;width:.09em;height:.115em;vertical-align:top;margin:.05em 0 0 .045em}
+@media(max-width:700px){.editorial-visual{height:180px}}
 </style>
 </head>
 <body>
@@ -496,9 +503,11 @@ html.classic-home .editorial-landing{display:none}
       <div class="wrap editorial-inner">
         <div class="editorial-top">
           <div class="editorial-visual">
-            <img src="assets/poster-elements/landing%20page.jpg" alt="NextGen AI STEAM 夏令营活动场景" fetchpriority="high">
-            <span class="editorial-caption">01 / STEAM AI SUMMER CAMP</span>
-          </div>
+  <svg class="editorial-photo-mark" viewBox="134.55 109.53 294.01 378.79" role="img" aria-label="NextGen AI 夏令营活动照片">
+    <defs><clipPath id="photo-a-clip"><path d="M346.66,109.53h-130.49l-81.62,378.79h102.63l4.48-29.05c3.03-19.67,19.96-34.19,39.86-34.19,9.94,0,19.14,3.62,26.24,9.7,7.1,6.08,12.09,14.62,13.62,24.44l4.52,29.1h102.66l-81.9-378.79ZM258.37,351.04l22.11-143.07h1.86l22.23,143.07h-46.2Z" clip-rule="evenodd"/></clipPath></defs>
+    <image href="assets/poster-elements/landing%20page.jpg" x="134.55" y="109.53" width="294.01" height="378.79" preserveAspectRatio="xMidYMid slice" clip-path="url(#photo-a-clip)"/>
+  </svg>
+</div>
           <div class="editorial-intro">
             <div class="editorial-kicker">NEXTGEN AI EDUCATION</div>
             <h1>让成长的每一步都有方向。</h1>
@@ -506,7 +515,7 @@ html.classic-home .editorial-landing{display:none}
             <div class="actions"><a class="button primary" href="#courses">探索课程 <span aria-hidden="true">↗</span></a><a class="button light" href="#pathways">升学规划 <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
-        <div class="editorial-type" aria-hidden="true">NGAI<span>01</span></div>
+        <div class="editorial-type" aria-hidden="true">NG<span class="brand-green">AI</span><svg class="editorial-mini-a" viewBox="134.55 109.53 294.01 378.79"><path d="M346.66,109.53h-130.49l-81.62,378.79h102.63l4.48-29.05c3.03-19.67,19.96-34.19,39.86-34.19,9.94,0,19.14,3.62,26.24,9.7,7.1,6.08,12.09,14.62,13.62,24.44l4.52,29.1h102.66l-81.9-378.79ZM258.37,351.04l22.11-143.07h1.86l22.23,143.07h-46.2Z" fill="#151715" fill-rule="evenodd"/></svg></div>
         <div class="editorial-bottom"><span>Next Generation is Alpha</span><a href="?home=classic#top">切换原版首页 ↗</a></div>
       </div>
     </section>
