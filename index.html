@@ -24,6 +24,11 @@ html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-dela
 .folder-entry::after{content:none}
 .folder-entry:hover,.folder-entry:focus-visible{box-shadow:0 14px 30px -16px rgba(31,65,45,.28),0 26px 45px -30px rgba(31,65,45,.22),inset 0 1px 0 white}
 @media(max-width:700px){.folder-entry::before{left:17px;top:-19px;height:37px}}
+
+.folder-entry::before{width:48%;height:25px;top:-23px;border-radius:0;clip-path:none;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V15Q0 0 15 0H108Q119 0 128 10L136 18Q144 26 160 26Z' fill='white'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+ background:linear-gradient(180deg,var(--folder-glow),var(--folder-color) 42%,color-mix(in srgb,var(--folder-color) 22%,white) 100%)}
+@media(max-width:700px){.folder-entry::before{top:-21px;height:23px}}
 /* Admissions service posters */
 .admission-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .admission-card{min-width:0;border:1px solid #dce6d9;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 28px -20px #36523c55}
