@@ -27,6 +27,12 @@ html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-dela
 .path-intro .section-head h2{font-size:clamp(32px,4.1vw,60px);line-height:1.1;letter-spacing:-.04em}
 .path-intro .section-head h2 span{display:block;white-space:nowrap}
 @media(max-width:800px){.path-intro{grid-template-columns:1fr;gap:18px}.path-intro .section-head h2{font-size:clamp(28px,6.5vw,48px)}}
+.after-visual{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:18px;min-height:clamp(330px,32vw,470px);padding:clamp(24px,3vw,44px)}
+.after-visual .study-note{position:relative;top:auto;left:auto;width:min(72%,360px);margin-bottom:auto;line-height:1.7}
+.after-visual .big-word{position:relative;left:auto;bottom:auto;font-family:var(--sans);font-size:clamp(32px,4.4vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:600}
+.after-visual .big-word em{font-size:.46em;letter-spacing:.01em;text-transform:none;margin-top:8px;line-height:1.15;font-style:normal}
+.after-visual .mini-note{position:relative;right:auto;bottom:auto;transform:none;align-self:flex-start;margin:0;line-height:1.4}
+@media(max-width:700px){.after-visual{min-height:310px;gap:14px}.after-visual .big-word{font-size:clamp(32px,8vw,52px)}}
 </style>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -636,7 +642,7 @@ html.classic-home .editorial-landing{display:none}
 
     <section class="afterschool" id="afterschool">
       <div class="wrap after-grid">
-        <div class="after-visual"><div class="study-note">放学后来到学习空间，在老师陪伴下整理当天任务、完成作业，并逐步建立自己的学习节奏。</div><div class="big-word">After<em>school learning studio</em></div><div class="mini-note">放学后 · 一起完成今天</div></div>
+        <div class="after-visual"><div class="study-note">放学后来到学习空间，在老师陪伴下整理当天任务、完成作业，并逐步建立自己的学习节奏。</div><div class="big-word">After-school<em>Learning Studio</em></div><div class="mini-note">放学后 · 一起完成今天</div></div>
         <div class="after-copy"><div class="eyebrow">After-school learning</div><h2>放学以后，<br>学习有人陪。</h2><p>课后学习中心为放学后的孩子提供一个有老师陪伴的学习时段。孩子可以在这里完成作业、整理任务，也能及时向老师提出学习中的问题。</p><ul class="check-list"><li>老师陪伴孩子按计划完成当天作业</li><li>帮助孩子整理任务、安排学习时间</li><li>记录学习情况，方便家长了解当天进度</li></ul><a class="button primary" href="#contact">了解课后学习安排 <span class="arrow">↗</span></a></div>
       </div>
     </section>
