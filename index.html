@@ -827,7 +827,7 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
  const root=document.querySelector('.activity-float'),launch=root.querySelector('.activity-launch'),panel=root.querySelector('.activity-panel');
  function open(show,focus=false){panel.hidden=!show;launch.hidden=show;launch.setAttribute('aria-expanded',String(show));if(focus)(show?root.querySelector('.activity-close'):launch).focus()}
  let closed=false;try{closed=sessionStorage.getItem('ngai-activity-closed')==='1'}catch(e){}
- open(!closed);
+ open(false);
  launch.addEventListener('click',()=>open(true,true));
  root.querySelector('.activity-close').addEventListener('click',()=>{open(false,true);try{sessionStorage.setItem('ngai-activity-closed','1')}catch(e){}});
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)root.querySelector('.activity-close').click()});
@@ -862,5 +862,35 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
 @media(max-width:700px){.activity-panel{width:min(175px,calc(100vw - 28px));padding:8px}.activity-feature strong{font-size:13px}.activity-feature small,.activity-feature b{font-size:10px}.activity-feature span{padding:6px}}
 @media(prefers-reduced-motion:reduce){.activity-panel{animation:none}}
 </style>
+<style>
+html.classic-home main>.hero.wrap{width:100%;max-width:none;margin:0;position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(480px,72svh,850px);padding:clamp(42px,6vw,100px) max(6vw,calc((100vw - 1440px)/2));overflow:hidden}
+main>.hero.wrap .hero-copy{position:relative;z-index:2;width:49%;max-width:600px}
+main>.hero.wrap .single-hero-art{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;z-index:0;pointer-events:none}
+main>.hero.wrap .single-hero-frame{width:100%;height:100%;max-width:none;padding:0;border-radius:0;box-shadow:none;background:none}
+main>.hero.wrap .single-hero-frame img{width:100%;height:100%;object-fit:cover;object-position:center 54%;border-radius:0}
+main>.hero.wrap .single-hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 24%,rgba(255,255,255,.97) 36%,rgba(255,255,255,.83) 46%,rgba(255,255,255,.32) 60%,rgba(255,255,255,0) 74%)}
+@media(max-width:800px){
+ html.classic-home main>.hero.wrap{min-height:560px;align-items:flex-end;padding:190px 24px 38px}
+ main>.hero.wrap .hero-copy{width:100%;max-width:540px}
+ main>.hero.wrap .single-hero-frame img{object-position:65% top}
+ main>.hero.wrap .single-hero-art::after{background:linear-gradient(0deg,#fff 0%,#fff 27%,rgba(255,255,255,.94) 43%,rgba(255,255,255,.55) 58%,transparent 77%)}
+}
+</style>
+<script>
+(()=>{
+ const trigger=document.getElementById('hk-activity-open'),dialog=document.querySelector('.hk-event-dialog');
+ if(!trigger||!dialog||location.hash&&location.hash!=='#top')return;
+ function showAnnouncement(){
+   try{if(sessionStorage.getItem('ngai-hk-announcement-seen')==='1'||sessionStorage.getItem('ngai-activity-closed')==='1')return;sessionStorage.setItem('ngai-hk-announcement-seen','1')}catch(e){}
+   if(!dialog.open)trigger.click();
+ }
+ trigger.addEventListener('click',()=>{try{sessionStorage.setItem('ngai-hk-announcement-seen','1')}catch(e){}});
+ if(document.body.classList.contains('site-entered'))setTimeout(showAnnouncement,350);
+ else{
+   const observer=new MutationObserver(()=>{if(document.body.classList.contains('site-entered')){observer.disconnect();setTimeout(showAnnouncement,850)}});
+   observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ }
+})();
+</script>
 </body>
 </html>
