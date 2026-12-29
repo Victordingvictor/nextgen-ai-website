@@ -809,10 +809,6 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
 <div class="activity-panel" id="activity-panel" hidden>
 <div class="activity-head"><strong>近期活动</strong><button type="button" class="activity-close" aria-label="收起近期活动">×</button></div>
 <button type="button" class="activity-feature" id="hk-activity-open"><img src="assets/poster-elements/NGAI%20HK%20Application%20Poster.jpg" alt="" loading="lazy"><span><strong>香港升学交流会</strong><small>2027.01.02 · 13:00–15:00</small><b>查看海报 ↗</b></span></button>
-<button type="button" class="activity-item" data-poster="camp-winter-2027.png">冬季创意写作营 <span>↗</span></button>
-<button type="button" class="activity-item" data-poster="creative-ai-prompt-kids.png">儿童 AI Prompt 启蒙班 <span>↗</span></button>
-<button type="button" class="activity-item" data-poster="camp-summer-uci.png">UCI 夏令营 <span>↗</span></button>
-<a href="#courses" class="activity-all">查看全部课程 ↗</a>
 </div></aside>
 <style>
 .activity-float{position:fixed;right:clamp(14px,2vw,30px);bottom:clamp(14px,2vw,30px);z-index:50;font-family:var(--sans);color:#18251b}
@@ -835,11 +831,7 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
  launch.addEventListener('click',()=>open(true,true));
  root.querySelector('.activity-close').addEventListener('click',()=>{open(false,true);try{sessionStorage.setItem('ngai-activity-closed','1')}catch(e){}});
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)root.querySelector('.activity-close').click()});
- root.querySelector('.activity-all').addEventListener('click',()=>open(false));
- root.querySelectorAll('[data-poster]').forEach(b=>b.addEventListener('click',()=>{
-   const img=Array.from(document.querySelectorAll('.poster-open img')).find(i=>i.getAttribute('src')?.split('/').pop()===b.dataset.poster);
-   if(img){open(false);img.closest('button').click()}
- }));
+
 })();
 </script>
 <dialog class="hk-event-dialog" aria-labelledby="hk-event-title"><button type="button" class="hk-event-close" aria-label="关闭活动详情">×</button><div class="hk-event-content"><img src="assets/poster-elements/NGAI%20HK%20Application%20Poster.jpg" alt="Next Gen AI 2027 香港升学交流会海报"><div><div class="eyebrow">近期活动</div><h2 id="hk-event-title">香港升学交流会</h2><p>香港教育与 AI 时代未来人才</p><p>2027 年 1 月 2 日（周六）13:00–15:00</p><p>上海市长宁区伊犁南路 419 号 2 楼</p><a class="button primary" href="#contact">咨询活动 ↗</a></div></div></dialog>
