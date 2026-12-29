@@ -808,6 +808,7 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
 <button type="button" class="activity-launch" aria-expanded="false" aria-controls="activity-panel">近期活动 <span aria-hidden="true">↗</span></button>
 <div class="activity-panel" id="activity-panel" hidden>
 <div class="activity-head"><strong>近期活动</strong><button type="button" class="activity-close" aria-label="收起近期活动">×</button></div>
+<button type="button" class="activity-feature" id="hk-activity-open"><img src="assets/poster-elements/NGAI%20HK%20Application%20Poster.jpg" alt="" loading="lazy"><span><strong>香港升学交流会</strong><small>2027.01.02 · 13:00–15:00</small><b>查看海报 ↗</b></span></button>
 <button type="button" class="activity-item" data-poster="camp-winter-2027.png">冬季创意写作营 <span>↗</span></button>
 <button type="button" class="activity-item" data-poster="creative-ai-prompt-kids.png">儿童 AI Prompt 启蒙班 <span>↗</span></button>
 <button type="button" class="activity-item" data-poster="camp-summer-uci.png">UCI 夏令营 <span>↗</span></button>
@@ -840,6 +841,21 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
    if(img){open(false);img.closest('button').click()}
  }));
 })();
+</script>
+<dialog class="hk-event-dialog" aria-labelledby="hk-event-title"><button type="button" class="hk-event-close" aria-label="关闭活动详情">×</button><div class="hk-event-content"><img src="assets/poster-elements/NGAI%20HK%20Application%20Poster.jpg" alt="Next Gen AI 2027 香港升学交流会海报"><div><div class="eyebrow">近期活动</div><h2 id="hk-event-title">香港升学交流会</h2><p>香港教育与 AI 时代未来人才</p><p>2027 年 1 月 2 日（周六）13:00–15:00</p><p>上海市长宁区伊犁南路 419 号 2 楼</p><a class="button primary" href="#contact">咨询活动 ↗</a></div></div></dialog>
+<style>
+.activity-feature{display:flex;gap:12px;align-items:center;width:100%;border:0;border-radius:12px;background:#eff8ef;padding:9px;text-align:left;color:#183c25;cursor:pointer;margin-bottom:12px;font-family:inherit}
+.activity-feature img{width:60px;height:78px;object-fit:contain;background:white;border-radius:5px}
+.activity-feature span{display:grid;gap:5px}.activity-feature small{font-size:11px}.activity-feature b{font-size:12px;color:#168333}
+.hk-event-dialog{width:min(850px,94vw);max-height:90dvh;border:0;border-radius:20px;padding:24px;color:#18251b;background:white}
+.hk-event-dialog::backdrop{background:#10271999;backdrop-filter:blur(4px)}
+.hk-event-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px;align-items:center}
+.hk-event-content img{width:100%;height:auto;max-height:72dvh;object-fit:contain}
+.hk-event-close{display:block;margin:0 0 12px auto;border:0;background:#edf4ed;border-radius:50%;width:34px;height:34px;font-size:22px;cursor:pointer}
+@media(max-width:650px){.hk-event-content{grid-template-columns:1fr;gap:12px}.hk-event-dialog{padding:14px}.hk-event-content img{max-height:52dvh}}
+</style>
+<script>
+(()=>{const d=document.querySelector('.hk-event-dialog'),b=document.getElementById('hk-activity-open');b.addEventListener('click',()=>d.showModal());d.querySelector('.hk-event-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.querySelector('a').addEventListener('click',()=>d.close())})();
 </script>
 </body>
 </html>
