@@ -12,8 +12,8 @@ html.skip-intro body>header,html.skip-intro body>main{visibility:visible!importa
 html:not(.skip-intro) .intro-dashed,html:not(.skip-intro) .intro-outline,html:not(.skip-intro) .intro-filled,html:not(.skip-intro) .intro-full-logo{animation-duration:5s}
 html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-delay:2.13s}
 
-.contact-qr{justify-self:center;text-align:center;align-self:center}
-.contact-qr img{display:block;width:clamp(170px,19vw,240px);height:auto;aspect-ratio:1;object-fit:contain;background:#fff;padding:12px;border-radius:12px}
+.contact-qr{justify-self:center;text-align:center;align-self:center;width:100%;max-width:480px}
+.contact-qr img{display:block;width:min(100%,480px);height:auto;max-width:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .contact .contact-qr p{margin:12px 0 0;color:#fff;font-size:15px}
 @media(max-width:760px){.contact-qr{justify-self:start}}
 .partner-logo{display:block;width:100%;height:64px;object-fit:contain}
