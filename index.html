@@ -389,6 +389,11 @@ html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-dela
 .gallery-thumbs img{width:100%;height:100%;object-fit:contain}
 @media(max-width:700px){.poster-dialog-inner{padding:12px}.poster-dialog-inner.has-gallery .detail-layout{grid-template-columns:1fr;gap:12px}.detail-gallery #poster-full{max-height:52dvh}}
 </style>
+<style>
+.gallery-thumbs button{flex:0 0 86px;height:92px;display:grid;grid-template-rows:1fr auto;gap:3px;align-items:center;justify-items:center;color:#284b34;font:inherit;font-size:11px}
+.gallery-thumbs img{min-height:0;height:60px;width:100%;object-fit:contain}
+.gallery-thumbs button[aria-current=true]{background:#edf8ee}
+</style>
 </head>
 <body>
   <div class="site-intro" id="site-intro">
@@ -464,7 +469,7 @@ html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-dela
 <article class="poster-card" data-categories="creative"><button type="button" class="poster-open" aria-label="查看AI 影视造物营课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/creative-ai-film.png" alt="AI 影视造物营海报"></span><span class="poster-info"><span class="poster-tag">科创课程</span><strong>AI 影视造物营</strong><span class="poster-link">查看课程 ↗</span></span></button></article>
 <article class="poster-card" data-categories="creative"><button type="button" class="poster-open" aria-label="查看Next Gen AI 黑客松课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/creative-ai-hackathon.png" alt="Next Gen AI 黑客松海报"></span><span class="poster-info"><span class="poster-tag">科创课程</span><strong>Next Gen AI 黑客松</strong><span class="poster-link">查看课程 ↗</span></span></button></article>
 <article class="poster-card" data-categories="creative"><button type="button" class="poster-open" aria-label="查看儿童 AI Prompt 启蒙班课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/creative-ai-prompt-kids.png" alt="儿童 AI Prompt 启蒙班海报"></span><span class="poster-info"><span class="poster-tag">科创课程</span><strong>儿童 AI Prompt 启蒙班</strong><span class="poster-link">查看课程 ↗</span></span></button></article>
-<article class="poster-card" data-categories="creative"><button type="button" class="poster-open" aria-label="查看儿童 AI Prompt 课程大纲课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/creative-ai-prompt-kids2.png" alt="儿童 AI Prompt 课程大纲海报"></span><span class="poster-info"><span class="poster-tag">科创课程</span><strong>儿童 AI Prompt 课程大纲</strong><span class="poster-link">查看课程 ↗</span></span></button></article>
+
 <article class="poster-card" data-categories="seasonal"><button type="button" class="poster-open" aria-label="查看2026 圣诞主题活动课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/seasonal-christmas-2026.png" alt="2026 圣诞主题活动海报"></span><span class="poster-info"><span class="poster-tag">节日活动</span><strong>2026 圣诞主题活动</strong><span class="poster-link">查看课程 ↗</span></span></button></article>
 <article class="poster-card" data-categories="seasonal"><button type="button" class="poster-open" aria-label="查看2026 儿童万圣节巡游课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/seasonal-halloween-2026.png" alt="2026 儿童万圣节巡游海报"></span><span class="poster-info"><span class="poster-tag">节日活动</span><strong>2026 儿童万圣节巡游</strong><span class="poster-link">查看课程 ↗</span></span></button></article>
 <article class="poster-card" data-categories="seasonal"><button type="button" class="poster-open" aria-label="查看2026 感恩节英语故事会课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/seasonal-thanksgiving-2026.png" alt="2026 感恩节英语故事会海报"></span><span class="poster-info"><span class="poster-tag">节日活动</span><strong>2026 感恩节英语故事会</strong><span class="poster-link">查看课程 ↗</span></span></button></article></div>
@@ -640,16 +645,17 @@ window.addEventListener('hashchange',()=>{render();if(location.hash.startsWith('
 render();
 // Add new course images and optional text here. Paths are relative to the poster folder.
 const courseDetails={
- 'camp-summer-uci.png':{title:'UCI 夏令营',images:['camp-summer-uci.png','camp-summer-uci-1.png'],summary:'',sections:[]},
+ 'creative-ai-prompt-kids.png':{title:'儿童 AI Prompt 启蒙班',images:['creative-ai-prompt-kids.png','creative-ai-prompt-kids2.png'],imageLabels:['课程海报','课程大纲'],summary:'',sections:[]},
+ 'camp-summer-uci.png':{title:'UCI 夏令营',images:['camp-summer-uci.png','camp-summer-uci-1.png'],imageLabels:['课程海报','课程详情'],summary:'',sections:[]},
  'camp-summer-usc.png':{title:'USC 夏令营',images:['camp-summer-usc.png','camp-summer-usc-2.png'],summary:'',sections:[]}
 };
 const panel=dialog.querySelector('.poster-dialog-inner'),controls=dialog.querySelector('.gallery-controls'),thumbs=dialog.querySelector('.gallery-thumbs'),count=document.getElementById('gallery-count'),summary=document.getElementById('detail-summary'),sections=document.getElementById('detail-sections');
-let images=[],slide=0;
+let images=[],imageLabels=[],slide=0;
 function showSlide(index){
  if(!images.length)return;
  slide=(index+images.length)%images.length;
  full.src='assets/poster-elements/'+encodeURIComponent(images[slide]);
- full.alt=title.textContent+' · 图片 '+(slide+1);
+ full.alt=title.textContent+' · '+(imageLabels[slide]||'图片 '+(slide+1));
  count.textContent=(slide+1)+' / '+images.length;
  [...thumbs.children].forEach((el,i)=>el.setAttribute('aria-current',String(i===slide)));
 }
@@ -658,6 +664,7 @@ document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('cli
  const img=btn.querySelector('img'),file=decodeURIComponent(img.getAttribute('src').split('/').pop()),detail=courseDetails[file]||{};
  title.textContent=detail.title||btn.querySelector('strong').textContent;
  images=detail.images?.length?detail.images:[file];
+ imageLabels=detail.imageLabels||images.map((_,i)=>i===0?'课程海报':'图片 '+(i+1));
  summary.textContent=detail.summary||'';summary.hidden=!detail.summary;
  sections.replaceChildren();
  (detail.sections||[]).forEach(item=>{
@@ -667,7 +674,7 @@ document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('cli
  const multi=images.length>1;panel.classList.toggle('has-gallery',multi);controls.hidden=!multi;thumbs.hidden=!multi;thumbs.replaceChildren();
  if(multi)images.forEach((name,i)=>{
    const b=document.createElement('button'),pic=document.createElement('img');
-   b.type='button';b.setAttribute('aria-label','查看图片 '+(i+1));pic.src='assets/poster-elements/'+encodeURIComponent(name);pic.alt='';b.append(pic);b.addEventListener('click',()=>showSlide(i));thumbs.append(b);
+   b.type='button';b.setAttribute('aria-label',imageLabels[i]||'查看图片 '+(i+1));b.title=imageLabels[i]||'';pic.src='assets/poster-elements/'+encodeURIComponent(name);pic.alt='';const caption=document.createElement('span');caption.textContent=imageLabels[i]||'图片 '+(i+1);b.append(pic,caption);b.addEventListener('click',()=>showSlide(i));thumbs.append(b);
  });
  showSlide(0);dialog.showModal();if(cursor)dialog.appendChild(cursor);
 }));
