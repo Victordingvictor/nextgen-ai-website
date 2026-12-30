@@ -1405,11 +1405,20 @@ html.classic-home main>.hero.wrap{
    overflow:hidden;background:#fff;
  }
  html.classic-home main>.hero.wrap .single-hero-frame img{
-   transform:none;object-position:left center;
+   transform:translateX(25%);object-position:center;
+   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%);
+   mask-image:linear-gradient(90deg,transparent 0%,#000 12%);
  }
+ html.classic-home main>.hero.wrap .single-hero-frame img:not(.landing-secondary){
+   opacity:1;transition:opacity .9s ease;
+ }
+ html.classic-home main>.hero.wrap .single-hero-frame.show-secondary img:not(.landing-secondary){opacity:0}
  html.classic-home main>.hero.wrap .single-hero-frame img.landing-secondary{
-   transform:none;object-position:4% center;
+   transform:translateX(20%);
  }
+}
+@media(prefers-reduced-motion:reduce){
+ html.classic-home main>.hero.wrap .single-hero-frame img{transition:none!important}
 }
 </style>
 </body>
