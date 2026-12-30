@@ -649,7 +649,7 @@ html.classic-home .editorial-landing{display:none}
 <article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-1.png" alt="我们的服务介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>我们的服务</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
 <article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-2.png" alt="国际课程辅导介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>国际课程辅导</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
 <article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-3.png" alt="学校申请介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>学校申请</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
-<article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-4.png" alt="陪伴式升学服务介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>陪伴式升学服务</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
+<article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-4.png" alt="我们的期待"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>我们的期待</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
 <article class="admission-card"><button type="button" class="poster-open" data-detail-kind="admission"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/admission-service-5.png" alt="五大旗舰赛道咨询介绍"></span><span class="poster-info"><span class="poster-tag">升学规划</span><strong>五大旗舰赛道咨询</strong><span class="poster-link">查看详情 ↗</span></span></button></article>
         </div>
       </div>
@@ -802,12 +802,13 @@ function showSlide(index){
  count.textContent=(slide+1)+' / '+images.length;
  [...thumbs.children].forEach((el,i)=>el.setAttribute('aria-current',String(i===slide)));
 }
-const admissionDetails={"admission-service-1.png":{"summary":"通过初步沟通，了解留学流程与目标学校要求，梳理学生的需求和目标，制定后续规划方向。","sections":[{"title":"前期咨询","text":"全面了解升学需求，明确目标，为后续申请和准备工作打好基础。"},{"title":"留学规划","text":"提供阶段性方向与准备建议，确保整个留学过程顺利衔接。"},{"title":"专业背景提升","text":"提供学科竞赛指导、优质海外夏冬令营及国际课程辅导等支持。"},{"title":"选校方案确定","text":"分析目标院校的难度与优势，确定最终申请方案。"},{"title":"文书材料制作","text":"选题指导、结构优化与内容修改，呈现个人陈述中的独特优势。"},{"title":"学校申请","text":"指导完成网申、审核材料并提交申请。"}]},"admission-service-2.png":{"summary":"围绕 IB、AP、A-Level 等国际课程及标准化考试，结合学生基础和目标院校提供学科指导与个性化学习方案。","sections":[{"title":"国际课程辅导","text":"IB 强调批判性思维、国际视野与综合能力。AP 帮助学生在高中阶段修读大学水平课程。A-Level 提供广泛的学科选择。"},{"title":"标准化考试培训","text":"涵盖 TOEFL Junior（小托福）、TOEFL（托福）、SSAT（小赛特）及 SAT（赛特）。结合系统训练、真实题目练习与持续反馈，帮助学生备考。"}]},"admission-service-3.png":{"summary":"根据学生背景定制海外升学规划，从选校、文书到网申与签证准备，提供申请过程中的支持。","sections":[{"title":"申请流程支持","text":"包括网申辅导、面试指导、奖学金申请指导与签证方案制定，协助整理材料、准备表达并了解申请流程。"},{"title":"文书材料制作","text":"明确目标院校与专业要求，挖掘背景信息和重点定位，设计具体思路与方案。由导师进行辅导、润色与最终确认，呈现个人经历与优势。"}]},"admission-service-4.png":{"summary":"陪伴式升学服务关注学生成长，并涵盖高端实习项目、毕业行业推荐、名校硕博申请与领导力教育等资源方向。","sections":[{"title":"个人能力与沟通","text":"自信、沟通能力、责任感、同理心与决策力，帮助学生理解自身与他人，并承担自己的选择。"},{"title":"协作与成长","text":"团队合作、创新思维、时间管理、适应力与激励他人，支持学生在学习和活动中与他人协作。"},{"title":"价值观与应对挑战","text":"正直诚信、解决问题的能力、主动性、抗压能力与尊重多样性，帮助学生在挑战中保持判断与行动。"}]},"admission-service-5.png":{"summary":"从规划到录取，围绕五大方向提供一站式升学支持。","sections":[{"title":"全学段升学规划","text":"覆盖幼升小、小升初、初升高，以及上海一梯队国际双语学校和四校八大双轨班等方向。"},{"title":"全球本科申请","text":"涵盖美英新港名校本科申请、艺术院校及顶尖文理学院等方向。"},{"title":"AI 与 STEM 提升","text":"通过系统课程、竞赛训练与学术能力提升开展学习。"},{"title":"语言学科培优","text":"涵盖托福、雅思、标准化考试与学科强化。"},{"title":"国际营地研学","text":"包括国内外名校夏令营、研学实践与背景提升。"}]}};
+const admissionDetails={"admission-service-1.png":{"summary":"通过初步沟通，了解留学流程与目标学校要求，梳理学生的需求和目标，制定后续规划方向。","sections":[{"title":"前期咨询","text":"全面了解升学需求，明确目标，为后续申请和准备工作打好基础。"},{"title":"留学规划","text":"提供阶段性方向与准备建议，确保整个留学过程顺利衔接。"},{"title":"专业背景提升","text":"提供学科竞赛指导、优质海外夏冬令营及国际课程辅导等支持。"},{"title":"选校方案确定","text":"分析目标院校的难度与优势，确定最终申请方案。"},{"title":"文书材料制作","text":"选题指导、结构优化与内容修改，呈现个人陈述中的独特优势。"},{"title":"学校申请","text":"指导完成网申、审核材料并提交申请。"}]},"admission-service-2.png":{"summary":"围绕 IB、AP、A-Level 等国际课程及标准化考试，结合学生基础和目标院校提供学科指导与个性化学习方案。","sections":[{"title":"国际课程辅导","text":"IB 强调批判性思维、国际视野与综合能力。AP 帮助学生在高中阶段修读大学水平课程。A-Level 提供广泛的学科选择。"},{"title":"标准化考试培训","text":"涵盖 TOEFL Junior（小托福）、TOEFL（托福）、SSAT（小赛特）及 SAT（赛特）。结合系统训练、真实题目练习与持续反馈，帮助学生备考。"}]},"admission-service-3.png":{"summary":"根据学生背景定制海外升学规划，从选校、文书到网申与签证准备，提供申请过程中的支持。","sections":[{"title":"申请流程支持","text":"包括网申辅导、面试指导、奖学金申请指导与签证方案制定，协助整理材料、准备表达并了解申请流程。"},{"title":"文书材料制作","text":"明确目标院校与专业要求，挖掘背景信息和重点定位，设计具体思路与方案。由导师进行辅导、润色与最终确认，呈现个人经历与优势。"}]},"admission-service-4.png":{"title":"我们的期待","summary":"","sections":[],"imageLabels":["我们的期待"]},"admission-service-5.png":{"summary":"从规划到录取，围绕五大方向提供一站式升学支持。","sections":[{"title":"全学段升学规划","text":"覆盖幼升小、小升初、初升高，以及上海一梯队国际双语学校和四校八大双轨班等方向。"},{"title":"全球本科申请","text":"涵盖美英新港名校本科申请、艺术院校及顶尖文理学院等方向。"},{"title":"AI 与 STEM 提升","text":"通过系统课程、竞赛训练与学术能力提升开展学习。"},{"title":"语言学科培优","text":"涵盖托福、雅思、标准化考试与学科强化。"},{"title":"国际营地研学","text":"包括国内外名校夏令营、研学实践与背景提升。"}]}};
 document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('click',()=>{
  opener=btn;
  const img=btn.querySelector('img'),file=decodeURIComponent(img.getAttribute('src').split('/').pop()),detail=admissionDetails[file]||courseDetails[file]||{};
  const isVibe=file==='academic-vibecoding.jpg';
  panel.classList.toggle('vibe-gallery',isVibe);
+ panel.classList.toggle('expectations-only',file==='admission-service-4.png');
  const gallery=dialog.querySelector('.detail-gallery');
  let mosaic=gallery.querySelector('.vibe-mosaic');
  if(!mosaic){mosaic=document.createElement('div');mosaic.className='vibe-mosaic';gallery.prepend(mosaic);}
@@ -1515,5 +1516,19 @@ html.classic-home main>.hero.wrap{
  if('ResizeObserver' in window)new ResizeObserver(fit).observe(strip);
 })();
 </script>
+<style>
+/* Expectations: poster and title only, on both desktop and phone. */
+.poster-dialog .poster-dialog-inner.expectations-only{width:min(540px,100%)}
+.poster-dialog .expectations-only .detail-layout{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.poster-dialog .expectations-only .detail-gallery{padding:0;position:static;width:100%}
+.poster-dialog .expectations-only .detail-gallery #poster-full{max-height:68dvh;object-fit:contain}
+.poster-dialog .expectations-only .detail-copy{padding:0}
+.poster-dialog .expectations-only .detail-copy h2{margin:0;line-height:1.2}
+.poster-dialog .expectations-only .detail-copy>:not(h2){display:none!important}
+@media(max-width:760px){
+ .poster-dialog .expectations-only .detail-gallery #poster-full{max-height:66dvh}
+ .poster-dialog .expectations-only .detail-copy h2{font-size:25px}
+}
+</style>
 </body>
 </html>
