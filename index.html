@@ -971,44 +971,88 @@ html.classic-home main>.hero.wrap{
     display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;
     aspect-ratio:1990/1280;
   }
-  html.classic-home main>.hero.wrap .single-hero-art::after{display:none}
+  html.classic-home main>.hero.wrap .single-hero-art::after{
+    display:block;inset:auto 0 0;height:clamp(38px,12vw,64px);
+    background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.3) 42%,#fff 100%);
+    pointer-events:none;
+  }
   html.classic-home main>.hero.wrap .hero-copy{
-    flex:1;display:flex;flex-direction:column;justify-content:center;
-    width:calc(100% - 48px);max-width:540px;margin:0 auto;padding:22px 0 56px;
+    flex:1;display:flex;flex-direction:column;justify-content:flex-start;
+    width:calc(100% - 48px);max-width:540px;margin:0 auto;padding:36px 0 56px;
   }
   html.classic-home main>.hero.wrap .hero-copy .eyebrow{margin-bottom:16px}
   html.classic-home main>.hero.wrap .hero-copy>p{margin:18px 0 22px}
   html.classic-home main>.hero.wrap .hero-copy .actions{margin-bottom:0}
 
   #pathways>.wrap>.wrap{width:100%;max-width:none;margin:0}
+  #pathways{padding-bottom:28px}
+  #afterschool{padding-top:28px}
+  #afterschool .after-grid{gap:32px}
+  #afterschool .after-visual{
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+    min-height:clamp(270px,78vw,340px);gap:14px;padding:24px;isolation:isolate;
+  }
+  #afterschool .study-note{
+    position:relative;left:auto;top:auto;width:min(88%,340px);margin:0;
+    font-size:12px;line-height:1.7;
+  }
+  #afterschool .big-word{
+    position:relative;left:auto;bottom:auto;max-width:100%;
+    font-size:clamp(56px,17vw,84px);line-height:.9;letter-spacing:-.07em;
+  }
+  #afterschool .big-word em{
+    font-size:clamp(13px,4vw,17px);line-height:1.2;letter-spacing:.13em;margin-top:12px;
+  }
+  #afterschool .mini-note{
+    position:relative;right:auto;bottom:auto;transform:none;align-self:flex-start;
+    margin:0;padding:9px 12px;font-size:10px;
+  }
+
+  /* Compact editorial treatment for the three About principles. */
+  #about .about-values{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:30px;
+    padding:5px 20px;border-radius:20px;background:#173c2a;color:#fff;
+  }
+  #about .value{
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;
+    padding:20px 0;border:0;border-bottom:1px solid rgba(255,255,255,.22);
+  }
+  #about .value:last-child{border-bottom:0}
+  #about .value strong{
+    margin:0;font-size:clamp(22px,6.2vw,30px);font-weight:650;line-height:1.13;letter-spacing:-.045em;color:#fff;
+  }
+  #about .value span{
+    color:#cce9cf;font-size:12px;letter-spacing:.02em;line-height:1.4;
+  }
 
   .hk-event-dialog{
-    width:calc(100% - 28px);max-width:480px;
-    max-height:calc(var(--visible-height,100dvh) - 24px);
-    padding:12px 14px 14px;overflow-y:auto;
+    width:calc(100% - 40px);max-width:420px;
+    max-height:calc(var(--visible-height,100dvh) - 32px);
+    padding:20px 22px 22px;overflow-y:auto;
   }
   .hk-event-close{
-    position:absolute;top:8px;right:8px;z-index:1;margin:0;
+    position:absolute;top:12px;right:12px;z-index:1;margin:0;
     width:32px;height:32px;line-height:1;color:#168333;
   }
   .hk-event-content{
-    grid-template-columns:minmax(0,1fr);gap:8px;padding-top:24px;align-items:start;
+    grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px;align-items:start;
   }
   .hk-event-content img{
-    display:block;justify-self:center;width:auto;max-width:100%;height:auto;
-    max-height:min(54dvh,max(100px,calc(var(--visible-height,100dvh) - 238px)));
+    display:block;justify-self:center;width:auto;max-width:85%;height:auto;
+    max-height:min(46dvh,max(85px,calc(var(--visible-height,100dvh) - 266px)));
     aspect-ratio:2481/3509;object-fit:contain;
   }
-  .hk-event-content>div{display:grid;gap:5px;justify-items:start;min-width:0}
+  .hk-event-content>div{display:grid;gap:6px;justify-items:start;min-width:0}
   .hk-event-content .eyebrow{margin:0}
-  .hk-event-content h2{margin:0;font-size:clamp(20px,5.3vw,25px);line-height:1.2}
-  .hk-event-content p{margin:0;font-size:14px;line-height:1.35}
-  .hk-event-content .button{min-height:40px;padding:0 15px;margin:3px 0 0;gap:8px}
+  .hk-event-content h2{margin:0;font-size:clamp(18px,4.7vw,21px);line-height:1.25}
+  .hk-event-content p{margin:0;font-size:13px;line-height:1.5}
+  .hk-event-content .button{min-height:40px;padding:0 15px;margin:5px 0 0;gap:8px}
 
-  .ngai-mobile-arrow{
+  .ngai-mobile-arrow,.ngai-mobile-symbol{
     display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;
     overflow:visible;pointer-events:none;
   }
+  .course-icon .ngai-mobile-symbol{width:1.15em;height:1.15em}
   .check-list li::before{
     content:"";
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317a62f' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M7 6h11v11'/%3E%3C/svg%3E");
@@ -1018,20 +1062,24 @@ html.classic-home main>.hero.wrap{
 @media(max-width:360px){
   html.classic-home main>.hero.wrap .hero-copy{width:calc(100% - 36px)}
   html.classic-home main>.hero.wrap .hero-copy .green-word{white-space:normal}
-  .hk-event-dialog{padding:10px 12px 12px}
-  .hk-event-content{gap:6px;padding-top:22px}
+  .hk-event-dialog{width:calc(100% - 32px);padding:16px}
+  .hk-event-content{gap:12px;padding-top:12px}
   .hk-event-content>div{gap:4px}
+  #about .about-values{padding:5px 16px}
+  #about .value{padding:17px 0}
 }
 </style>
 <script>
-/* iOS may render U+2197 as a colored emoji. Use the same simple arrow
-   drawn as a vector on phones; leave desktop glyphs and spacing untouched. */
+/* iOS may render Unicode arrows and stars as emoji. Draw phone icons
+   as vectors while preserving the original desktop glyphs and spacing. */
 (()=>{
  const phone=matchMedia('(max-width:700px)');
  const ns='http://www.w3.org/2000/svg';
- function icon(){
+ const symbols=/[↗✳✦]/;
+ function icon(symbol){
    const svg=document.createElementNS(ns,'svg');
-   svg.setAttribute('class','ngai-mobile-arrow');
+   svg.setAttribute('class',symbol==='↗'?'ngai-mobile-arrow':'ngai-mobile-symbol');
+   svg.setAttribute('data-ngai-symbol',symbol);
    svg.setAttribute('viewBox','0 0 24 24');
    svg.setAttribute('fill','none');
    svg.setAttribute('stroke','currentColor');
@@ -1041,27 +1089,34 @@ html.classic-home main>.hero.wrap{
    svg.setAttribute('aria-hidden','true');
    svg.setAttribute('focusable','false');
    const path=document.createElementNS(ns,'path');
-   path.setAttribute('d','M6 18 18 6M7 6h11v11');
+   if(symbol==='✳'){
+     path.setAttribute('d','M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36');
+   }else if(symbol==='✦'){
+     path.setAttribute('d','M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z');
+     path.setAttribute('fill','currentColor');path.setAttribute('stroke','none');
+   }else{
+     path.setAttribute('d','M6 18 18 6M7 6h11v11');
+   }
    svg.appendChild(path);
    return svg;
  }
  function render(){
    if(!phone.matches){
-     document.querySelectorAll('.ngai-mobile-arrow').forEach(svg=>svg.replaceWith(document.createTextNode('↗')));
+     document.querySelectorAll('.ngai-mobile-arrow,.ngai-mobile-symbol').forEach(svg=>svg.replaceWith(document.createTextNode(svg.getAttribute('data-ngai-symbol')||'↗')));
      return;
    }
    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
      acceptNode(node){
        const el=node.parentElement;
-       return node.nodeValue.includes('↗')&&el&&el.closest('a,button')&&!el.closest('script,style,svg')
+       return symbols.test(node.nodeValue)&&el&&el.closest('a,button')&&!el.closest('script,style,svg')
          ?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
      }
    });
    const nodes=[];
    while(walker.nextNode())nodes.push(walker.currentNode);
    nodes.forEach(node=>{
-     const parts=node.nodeValue.split('↗'),frag=document.createDocumentFragment();
-     parts.forEach((part,i)=>{if(i)frag.appendChild(icon());if(part)frag.appendChild(document.createTextNode(part))});
+     const parts=node.nodeValue.split(/([↗✳✦])/),frag=document.createDocumentFragment();
+     parts.forEach(part=>{if(part)frag.appendChild(symbols.test(part)?icon(part):document.createTextNode(part))});
      node.replaceWith(frag);
    });
  }
