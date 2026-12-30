@@ -849,8 +849,7 @@ document.getElementById('gallery-next').addEventListener('click',()=>showSlide(s
 dialog.addEventListener('keydown',e=>{if(images.length>1&&e.key==='ArrowLeft'){e.preventDefault();showSlide(slide-1)}if(images.length>1&&e.key==='ArrowRight'){e.preventDefault();showSlide(slide+1)}});
 dialog.querySelector('.poster-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-dialog.querySelector('a').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor);full.removeAttribute('src');opener?.focus({preventScroll:true});});
+dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor);full.removeAttribute('src');if(!dialog.dataset.contactNavigation)opener?.focus({preventScroll:true});delete dialog.dataset.contactNavigation;});
 })();
 </script>
 <aside class="activity-float" aria-label="近期活动">
@@ -896,7 +895,7 @@ dialog.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)
 @media(max-width:650px){.hk-event-content{grid-template-columns:1fr;gap:12px}.hk-event-dialog{padding:14px}.hk-event-content img{max-height:52dvh}}
 </style>
 <script>
-(()=>{const d=document.querySelector('.hk-event-dialog'),b=document.getElementById('hk-activity-open');const cursor=document.querySelector('.custom-cursor');b.addEventListener('click',()=>{d.showModal();if(cursor)d.appendChild(cursor)});d.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)});d.querySelector('.hk-event-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.querySelector('a').addEventListener('click',()=>d.close())})();
+(()=>{const d=document.querySelector('.hk-event-dialog'),b=document.getElementById('hk-activity-open');const cursor=document.querySelector('.custom-cursor');b.addEventListener('click',()=>{d.showModal();if(cursor)d.appendChild(cursor)});d.addEventListener('close',()=>{if(cursor)document.body.appendChild(cursor)});d.querySelector('.hk-event-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});})();
 </script>
 <style>
 .activity-launch{background:#f47716;color:#fff;box-shadow:0 5px 20px #ef73184d}
@@ -1525,5 +1524,48 @@ html.classic-home main>.hero.wrap{
  .poster-dialog .poster-dialog-inner.expectations-only{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 }
 </style>
+<script>
+/* All consultation links share a single, header-aligned destination.
+   Close dialogs before measuring the page; correct early image/viewport reflows
+   (especially mobile Safari) without overriding a user's manual scrolling. */
+(()=>{
+ const contact=document.getElementById('contact'),header=document.querySelector('body>header');
+ if(!contact)return;
+ contact.setAttribute('tabindex','-1');
+ let session=0;
+ function cancel(){session++}
+ ['pointerdown','touchstart','wheel','keydown'].forEach(type=>{
+   window.addEventListener(type,cancel,{passive:true,capture:true});
+ });
+ window.addEventListener('hashchange',()=>{if(location.hash!=='#contact')cancel()});
+ function align(behavior){
+   const gap=contact.getBoundingClientRect().top-(header?.getBoundingClientRect().bottom||0);
+   if(Math.abs(gap)>1)window.scrollTo({top:Math.max(0,window.scrollY+gap),behavior});
+ }
+ document.addEventListener('click',event=>{
+   const link=event.target instanceof Element?event.target.closest('a[href="#contact"]'):null;
+   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   const id=++session;
+   const modal=link.closest('dialog[open]');
+   if(modal){modal.dataset.contactNavigation='true';modal.close()}
+   if(location.hash!=='#contact'){
+     const oldURL=location.href;
+     history.pushState(null,'','#contact');
+     window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}));
+   }
+   const valid=()=>session===id&&location.hash==='#contact';
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(!valid())return;
+     contact.focus({preventScroll:true});
+     const instant=matchMedia('(max-width:700px), (prefers-reduced-motion: reduce)').matches;
+     align(instant?'instant':'smooth');
+     // Recheck after closing/focus restoration, viewport changes and lazy assets.
+     const checks=instant?[100,250,500,850,1400,2200,3300]:[700,1200,2200,3300];
+     checks.forEach(ms=>setTimeout(()=>{if(valid())align('instant')},ms));
+   }));
+ });
+})();
+</script>
 </body>
 </html>
