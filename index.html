@@ -578,7 +578,8 @@ html.classic-home .editorial-landing{display:none}
 <div class="folder-grid" id="course-folders"><button type="button" class="course-card folder-entry" data-category="academic"><span><span class="course-num">01 / ACADEMIC</span><span class="course-icon">文</span><span class="folder-title">学科课程</span><span class="folder-description">英语、数学与财经等学科学习。</span></span><span class="course-foot"><span>浏览课程</span><span class="arrow">↗</span></span></button><button type="button" class="course-card folder-entry" data-category="creative"><span><span class="course-num">02 / CREATIVE</span><span class="course-icon">✦</span><span class="folder-title">科创课程</span><span class="folder-description">探索 AI、科学创作与数字实践。</span></span><span class="course-foot"><span>浏览课程</span><span class="arrow">↗</span></span></button><button type="button" class="course-card folder-entry" data-category="camp"><span><span class="course-num">03 / CAMPS</span><span class="course-icon">✳</span><span class="folder-title">冬夏令营</span><span class="folder-description">寒暑假主题营队与实践课程。</span></span><span class="course-foot"><span>浏览课程</span><span class="arrow">↗</span></span></button><button type="button" class="course-card folder-entry" data-category="trip"><span><span class="course-num">04 / STUDY TRIPS</span><span class="course-icon">↗</span><span class="folder-title">游学研学</span><span class="folder-description">校园参访、文化体验与海外研学。</span></span><span class="course-foot"><span>浏览课程</span><span class="arrow">↗</span></span></button><button type="button" class="course-card folder-entry" data-category="seasonal"><span><span class="course-num">05 / SEASONAL</span><span class="course-icon">Aa</span><span class="folder-title">节日主题 / 讲座</span><span class="folder-description">探索节日文化、创意活动与专题讲座。</span></span><span class="course-foot"><span>浏览课程</span><span class="arrow">↗</span></span></button></div>
 <div class="folder-scroll-hint" id="folder-scroll-hint" hidden><span>向右滑动查看更多分类</span><button type="button" id="folder-prev" aria-label="向左查看分类">←</button><button type="button" id="folder-next" aria-label="向右查看分类">→</button></div>
 <div class="category-bar" id="category-bar" hidden><button type="button" id="back-folders">← 返回课程分类</button><h3 id="category-title" tabindex="-1"></h3></div>
-<div class="poster-grid" hidden><article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看儿童财经素养课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-finance-literacy.png" alt="儿童财经素养海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>儿童财经素养</strong><span class="course-english" lang="en">Financial Literacy</span><span class="poster-link">查看课程 ↗</span></span></button></article>
+<div class="poster-grid" hidden><article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看 Vibe Coding 课程"><span class="poster-image"><img loading="lazy" decoding="async" src="academic-vibecoding.jpg" alt="Vibe Coding 课程照片"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>Vibe Coding</strong><span class="course-english" lang="en">AI Coding</span><span class="poster-link">查看课程 ↗</span></span></button></article>
+<article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看儿童财经素养课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-finance-literacy.png" alt="儿童财经素养海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>儿童财经素养</strong><span class="course-english" lang="en">Financial Literacy</span><span class="poster-link">查看课程 ↗</span></span></button></article>
 <article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看儿童金钱管理课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-finance-money-skills.png" alt="儿童金钱管理海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>儿童金钱管理</strong><span class="course-english" lang="en">Money Skills</span><span class="poster-link">查看课程 ↗</span></span></button></article>
 <article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看英语学习之旅课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-english-journey.png" alt="英语学习之旅海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>英语学习之旅</strong><span class="course-english" lang="en">English Learning - Journey</span><span class="poster-link">查看课程 ↗</span></span></button></article>
 <article class="poster-card" data-categories="academic"><button type="button" class="poster-open" aria-label="查看英语语言课程课程"><span class="poster-image"><img loading="lazy" decoding="async" src="assets/poster-elements/academic-english.png" alt="英语语言课程海报"></span><span class="poster-info"><span class="poster-tag">学科课程</span><strong>英语语言课程</strong><span class="course-english" lang="en">English Language</span><span class="poster-link">查看课程 ↗</span></span></button></article>
@@ -759,6 +760,7 @@ folders.addEventListener('scroll',syncFolders,{passive:true});window.addEventLis
 window.addEventListener('hashchange',()=>requestAnimationFrame(syncFolders));requestAnimationFrame(syncFolders);
 // Add new course images and optional text here. Paths are relative to the poster folder.
 const courseDetails={
+ 'academic-vibecoding.jpg':{title:'Vibe Coding',summary:'通过与 AI 对话、编写提示词和反复测试，探索把创意转化为数字作品的过程。',sections:[{title:'创意与项目实践',text:'从想法出发，尝试使用 AI 辅助编程，逐步完善网页与互动项目。'}]},
  'after-school-program.png':{title:'课后晚托班辅导计划',summary:'放学后在老师陪伴下完成当天任务，逐步建立阅读习惯与自主学习节奏。',sections:[{title:'作业辅导与阅读培养',text:'陪伴孩子完成学校作业、梳理问题，并安排阅读与复习。'},{title:'晚点与安全接送',text:'提供晚点与安全接送安排，具体时间和接送方式请咨询老师。'}]},
  'creative-ai-prompt-kids.png':{title:'儿童 AI Prompt 启蒙班',images:['creative-ai-prompt-kids.png','creative-ai-prompt-kids2.png'],imageLabels:['课程海报','课程大纲'],summary:'',sections:[]},
  'camp-summer-uci.png':{title:'UCI 夏令营',images:['camp-summer-uci.png','camp-summer-uci-1.png'],imageLabels:['课程海报','课程详情'],summary:'',sections:[]},
@@ -766,6 +768,19 @@ const courseDetails={
 };
 const panel=dialog.querySelector('.poster-dialog-inner'),controls=dialog.querySelector('.gallery-controls'),thumbs=dialog.querySelector('.gallery-thumbs'),count=document.getElementById('gallery-count'),summary=document.getElementById('detail-summary'),sections=document.getElementById('detail-sections');
 let images=[],imageLabels=[],slide=0;
+const viewer=document.createElement('dialog');
+viewer.className='vibe-viewer';viewer.setAttribute('aria-label','Vibe Coding 照片');
+viewer.innerHTML='<button type="button" class="vibe-view-close" aria-label="关闭照片">×</button><img alt=""><div><button type="button" class="vibe-view-prev" aria-label="上一张">←</button><span aria-live="polite"></span><button type="button" class="vibe-view-next" aria-label="下一张">→</button></div>';
+document.body.append(viewer);
+let viewNames=[],viewIndex=0;
+function viewPhoto(i){viewIndex=(i+viewNames.length)%viewNames.length;const p=viewer.querySelector('img');p.src=viewNames[viewIndex];p.alt='Vibe Coding 课程照片 '+(viewIndex+1);viewer.querySelector('span').textContent=(viewIndex+1)+' / '+viewNames.length;}
+function openVibeViewer(names,i){viewNames=names;viewPhoto(i);viewer.showModal();}
+viewer.querySelector('.vibe-view-close').onclick=()=>viewer.close();
+viewer.querySelector('.vibe-view-prev').onclick=()=>viewPhoto(viewIndex-1);
+viewer.querySelector('.vibe-view-next').onclick=()=>viewPhoto(viewIndex+1);
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
+viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();viewPhoto(viewIndex+(e.key==='ArrowLeft'?-1:1));}});
+viewer.addEventListener('close',()=>viewer.querySelector('img').removeAttribute('src'));
 function showSlide(index){
  if(!images.length)return;
  slide=(index+images.length)%images.length;
@@ -778,12 +793,29 @@ const admissionDetails={"admission-service-1.png":{"summary":"通过初步沟通
 document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('click',()=>{
  opener=btn;
  const img=btn.querySelector('img'),file=decodeURIComponent(img.getAttribute('src').split('/').pop()),detail=admissionDetails[file]||courseDetails[file]||{};
+ const isVibe=file==='academic-vibecoding.jpg';
+ panel.classList.toggle('vibe-gallery',isVibe);
+ const gallery=dialog.querySelector('.detail-gallery');
+ let mosaic=gallery.querySelector('.vibe-mosaic');
+ if(!mosaic){mosaic=document.createElement('div');mosaic.className='vibe-mosaic';gallery.prepend(mosaic);}
+ mosaic.hidden=!isVibe;
+ full.hidden=isVibe;
+ if(isVibe){
+   mosaic.replaceChildren();
+   const names=['academic-vibecoding.jpg','academic-vibecoding2.jpg','academic-vibecoding3.jpg','academic-vibecoding4.jpg','academic-vibecoding5.jpg','academic-vibecoding6.jpg'];
+   names.forEach((name,i)=>{
+     const b=document.createElement('button'),photo=document.createElement('img');
+     b.type='button';b.className='vibe-photo';b.setAttribute('aria-label','放大查看照片 '+(i+1));
+     photo.src=name;photo.alt='Vibe Coding 课程照片 '+(i+1);photo.loading='lazy';
+     b.append(photo);b.addEventListener('click',()=>openVibeViewer(names,i));mosaic.append(b);
+   });
+ }
  panel.classList.toggle('has-admission',btn.dataset.detailKind==='admission');
  dialog.querySelector('.detail-eyebrow').textContent=btn.dataset.detailKind==='admission'?'ACADEMIC PATHWAYS':btn.dataset.detailKind==='afterschool'?'AFTER-SCHOOL PROGRAM':'COURSE DETAILS';
  title.textContent=detail.title||btn.querySelector('strong').textContent;
  dialog.querySelector('.detail-copy a').textContent=btn.dataset.detailKind==='admission'?'咨询升学规划 ↗':btn.dataset.detailKind==='afterschool'?'咨询课后晚托班 ↗':'咨询课程 ↗';
  window.ngaiRenderMobileArrows?.();
- images=detail.images?.length?detail.images:[file];
+ images=isVibe?[]:(detail.images?.length?detail.images:[file]);
  imageLabels=detail.imageLabels||images.map((_,i)=>i===0?'课程海报':'图片 '+(i+1));
  summary.textContent=detail.summary||'';summary.hidden=!detail.summary;
  sections.replaceChildren();
@@ -796,7 +828,7 @@ document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('cli
    const b=document.createElement('button'),pic=document.createElement('img');
    b.type='button';b.setAttribute('aria-label',imageLabels[i]||'查看图片 '+(i+1));b.title=imageLabels[i]||'';pic.src='assets/poster-elements/'+encodeURIComponent(name);pic.alt='';const caption=document.createElement('span');caption.textContent=imageLabels[i]||'图片 '+(i+1);b.append(pic,caption);b.addEventListener('click',()=>showSlide(i));thumbs.append(b);
  });
- showSlide(0);dialog.scrollTop=0;panel.scrollTop=0;dialog.showModal();panel.scrollTop=0;if(cursor)dialog.appendChild(cursor);
+ if(!isVibe)showSlide(0);dialog.scrollTop=0;panel.scrollTop=0;dialog.showModal();panel.scrollTop=0;if(cursor)dialog.appendChild(cursor);
 }));
 document.getElementById('gallery-prev').addEventListener('click',()=>showSlide(slide-1));
 document.getElementById('gallery-next').addEventListener('click',()=>showSlide(slide+1));
@@ -1188,5 +1220,24 @@ html.classic-home main>.hero.wrap{
 })();
 </script>
 
+<style>
+.vibe-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.vibe-mosaic[hidden],.vibe-gallery #poster-full[hidden]{display:none!important}
+.vibe-photo{padding:0;border:0;border-radius:9px;overflow:hidden;background:#edf2ed;cursor:zoom-in;display:block;width:100%}
+.vibe-photo img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.vibe-photo:nth-child(3),.vibe-photo:nth-child(4){grid-column:1/-1}
+.vibe-photo:focus-visible{outline:3px solid #17a62f;outline-offset:3px}
+.poster-dialog .vibe-gallery{width:min(900px,100%)}
+.poster-dialog .vibe-gallery .detail-layout{display:block}
+.poster-dialog .vibe-gallery .detail-copy{padding:20px 0 0}
+.poster-dialog .vibe-gallery .detail-gallery{padding:0}
+.vibe-viewer{border:0;border-radius:16px;padding:14px;max-width:94vw;max-height:94dvh;background:#fff;color:#17251b}
+.vibe-viewer::backdrop{background:#102719b3}
+.vibe-viewer img{display:block;max-width:100%;max-height:75dvh;object-fit:contain;margin:auto}
+.vibe-viewer button{border:0;background:#eaf3eb;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:20px}
+.vibe-view-close{display:block;margin:0 0 8px auto}
+.vibe-viewer>div{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:10px}
+@media(max-width:760px){.vibe-mosaic{gap:7px}.vibe-photo{border-radius:5px}}
+</style>
 </body>
 </html>
