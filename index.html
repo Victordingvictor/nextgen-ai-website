@@ -40,8 +40,17 @@ html:not(.skip-intro) .intro-outline path{animation-delay:0s}
 .qr-labels span:first-child{left:31%}.qr-labels span:last-child{left:85%}
 </style>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#fbfcf8" />
+  <script>
+  (() => {
+    const root=document.documentElement;
+    if(matchMedia('(max-width:700px)').matches&&!root.classList.contains('skip-intro')){
+      root.classList.add('phone-intro-active');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content','#20ad49');
+    }
+  })();
+  </script>
   <meta name="description" content="Next Gen AI 提供多元课程、课后学习支持与全阶段升学规划，陪伴孩子探索兴趣、建立方法、走向下一步。" />
   <title>Next Gen AI｜让成长的每一步都有方向</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -673,6 +682,10 @@ html.classic-home .editorial-landing{display:none}
       if(introHasEntered)return;
       introHasEntered=true;
       document.body.classList.add('site-entered');
+      if(document.documentElement.classList.contains('phone-intro-active')){
+        document.documentElement.classList.remove('phone-intro-active');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content','#fbfcf8');
+      }
       if(document.documentElement.classList.contains('skip-intro')){introScreen?.remove();return;}
       introScreen.classList.add('is-leaving');
       window.setTimeout(()=>introScreen.remove(),750);
@@ -1310,6 +1323,7 @@ html.classic-home main>.hero.wrap{
  .landing-dots{top:8px;right:10px}
 }
 </style>
+
 <style>
 .landing-dots{gap:2px;padding:2px 4px;background:rgba(18,41,28,.18);border-radius:20px}
 .landing-dots button{width:23px;height:24px}
@@ -1320,6 +1334,47 @@ html.classic-home main>.hero.wrap{
    background:linear-gradient(90deg,#fff 0%,#fff 20%,rgba(255,255,255,.93) 26%,rgba(255,255,255,.55) 33%,rgba(255,255,255,.15) 40%,transparent 46%);
    pointer-events:none;
  }
+}
+</style>
+<style>
+/* Full-bleed phone photos with each slide's original aspect ratio. */
+@media(max-width:700px){
+  html,body{width:100%;max-width:100%;margin:0;overflow-x:clip}
+  body.site-entered>main{animation-fill-mode:backwards}
+  body>header{padding-top:env(safe-area-inset-top,0px)}
+  html.classic-home main>.hero.wrap,main>.ticker{
+    width:100vw;max-width:none;margin-inline:0;
+  }
+  html.classic-home main>.hero.wrap .single-hero-art{
+    width:100%;max-width:none;margin:0;padding:0;display:block;
+  }
+  html.classic-home main>.hero.wrap .single-hero-frame{
+    position:relative;display:block;width:100%;max-width:none;height:auto;
+    aspect-ratio:1990/1280;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;
+    background:#fff;transition:aspect-ratio .75s ease;
+  }
+  html.classic-home main>.hero.wrap .single-hero-frame.show-secondary{aspect-ratio:1536/1024}
+  html.classic-home main>.hero.wrap .single-hero-frame img{
+    position:absolute;inset:0;display:block;width:100%;height:100%;
+    max-width:none;max-height:none;aspect-ratio:auto;
+    margin:0;padding:0;border:0;border-radius:0;object-fit:cover;object-position:center;
+  }
+  html.classic-home main>.hero.wrap .single-hero-art::after{left:0;right:0;bottom:-1px}
+  .activity-float{bottom:calc(clamp(14px,2vw,30px) + env(safe-area-inset-bottom,0px))}
+
+  /* On iOS the native browser chrome can only take a solid tint.
+     Blend the webpage's image to that same green at both edges. */
+  html.phone-intro-active,html.phone-intro-active body{background:#20ad49}
+  .site-intro{
+    inset:0;width:100%;height:100vh;height:100dvh;min-height:100%;
+    background-color:#20ad49;
+    background-image:linear-gradient(to bottom,#20ad49 0%,rgba(32,173,73,0) 14%,rgba(32,173,73,0) 86%,#20ad49 100%),url("assets/intro-gradient.svg");
+    background-size:100% 100%,cover;background-position:center;background-repeat:no-repeat;
+  }
+  .site-intro::before{display:none}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){
+  html.classic-home main>.hero.wrap .single-hero-frame{transition:none}
 }
 </style>
 </body>
