@@ -4,14 +4,15 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 <script>if(new URLSearchParams(location.search).get('home')!=='editorial')document.documentElement.classList.add('classic-home');</script>
 <script>
-(()=>{let skip=!!location.hash&&location.hash!=='#top';try{skip=skip||localStorage.getItem('ngai-intro-seen')==='1'}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)skip=true;if(skip)document.documentElement.classList.add('skip-intro');})();
+(()=>{let skip=!!location.hash&&location.hash!=='#top';if(matchMedia('(prefers-reduced-motion: reduce)').matches)skip=true;if(skip)document.documentElement.classList.add('skip-intro');})();
 </script>
 <style>
 html.skip-intro .site-intro{display:none!important}
 html.skip-intro body{overflow:auto!important}
 html.skip-intro body>header,html.skip-intro body>main{visibility:visible!important}
-html:not(.skip-intro) .intro-dashed,html:not(.skip-intro) .intro-outline,html:not(.skip-intro) .intro-filled,html:not(.skip-intro) .intro-full-logo{animation-duration:5s}
-html:not(.skip-intro) .intro-outline path{animation-duration:.75s;animation-delay:2.13s}
+/* Start at the solid-outline stage, retaining the original animation timing. */
+html:not(.skip-intro) .intro-outline,html:not(.skip-intro) .intro-filled,html:not(.skip-intro) .intro-full-logo{animation-delay:-4.05s}
+html:not(.skip-intro) .intro-outline path{animation-delay:0s}
 
 .contact-qr{justify-self:center;text-align:center;align-self:center;width:100%;max-width:480px}
 .contact-qr img{display:block;width:min(100%,480px);height:auto;max-width:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
@@ -528,7 +529,6 @@ html.classic-home .editorial-landing{display:none}
     <button class="intro-mark" id="enter-site" type="button" aria-label="进入 Next Gen AI 网站">
       <div class="intro-logo-stage" aria-hidden="true">
 
-        <svg class="intro-stage-shape intro-dashed" viewBox="0 0 595.28 595.28" preserveAspectRatio="xMidYMid meet"><path d="M346.66,109.53h-130.49l-81.62,378.79h102.63l4.48-29.05c3.03-19.67,19.96-34.19,39.86-34.19,9.94,0,19.14,3.62,26.24,9.7,7.1,6.08,12.09,14.62,13.62,24.44l4.52,29.1h102.66l-81.9-378.79ZM258.37,351.04l22.11-143.07h1.86l22.23,143.07h-46.2Z" fill="none" stroke="white" pathLength="1000"/></svg>
         <svg class="intro-stage-shape intro-outline" viewBox="0 0 595.28 595.28" preserveAspectRatio="xMidYMid meet"><path d="M346.66,109.53h-130.49l-81.62,378.79h102.63l4.48-29.05c3.03-19.67,19.96-34.19,39.86-34.19,9.94,0,19.14,3.62,26.24,9.7,7.1,6.08,12.09,14.62,13.62,24.44l4.52,29.1h102.66l-81.9-378.79ZM258.37,351.04l22.11-143.07h1.86l22.23,143.07h-46.2Z" fill="none" stroke="white" pathLength="1000"/></svg>
         <svg class="intro-stage-shape intro-filled" viewBox="0 0 595.28 595.28" preserveAspectRatio="xMidYMid meet"><path d="M346.66,109.53h-130.49l-81.62,378.79h102.63l4.48-29.05c3.03-19.67,19.96-34.19,39.86-34.19,9.94,0,19.14,3.62,26.24,9.7,7.1,6.08,12.09,14.62,13.62,24.44l4.52,29.1h102.66l-81.9-378.79ZM258.37,351.04l22.11-143.07h1.86l22.23,143.07h-46.2Z" fill="white" fill-rule="evenodd"/></svg>
         <img class="intro-full-logo" src="assets/NextGenAI_Logo.svg" alt="" />
@@ -678,9 +678,8 @@ html.classic-home .editorial-landing{display:none}
     };
     if(document.documentElement.classList.contains('skip-intro')){enterSite();}
     else{
-      try{localStorage.setItem('ngai-intro-seen','1')}catch(e){}
       document.getElementById('enter-site').addEventListener('click',enterSite);
-      window.setTimeout(enterSite,5000);
+      window.setTimeout(enterSite,5450);
     }
 
     const photoStack=document.getElementById('photo-stack');
