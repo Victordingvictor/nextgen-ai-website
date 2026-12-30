@@ -1462,5 +1462,58 @@ html.classic-home main>.hero.wrap{
  window.visualViewport?.addEventListener('resize',schedule,{passive:true});
 })();
 </script>
+
+<style>
+/* A fixed-width logo cell and an exactly one-group animation distance prevent
+   the intrinsic PNG sizes from creating a blank tail at the repeat seam. */
+.tech-logo-marquee{--brand-cell:150px;--brand-gap:88px}
+.tech-logo-track{
+  display:flex;width:max-content;max-width:none;gap:0;
+  --brand-loop:calc(6 * (var(--brand-cell) + var(--brand-gap)));
+  animation:ngaiBrandLoop 32s linear infinite;
+}
+.tech-logo-group{
+  display:grid;grid-auto-flow:column;grid-auto-columns:var(--brand-cell);
+  flex:none;width:max-content;box-sizing:content-box;gap:var(--brand-gap);
+  padding:0 calc(var(--brand-gap) / 2);align-items:center;
+}
+.tech-logo-item{width:100%;min-width:0;max-width:100%;flex:none}
+.tech-logo-item .partner-logo{width:100%;min-width:0;max-width:100%;object-fit:contain}
+@keyframes ngaiBrandLoop{
+  from{transform:translate3d(calc(0px - var(--brand-loop)),0,0)}
+  to{transform:translate3d(0,0,0)}
+}
+@media(max-width:700px){
+  .tech-logo-marquee{--brand-cell:126px;--brand-gap:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tech-logo-track{animation:none!important}
+  .tech-logo-group{gap:28px;padding:0 20px}
+  .tech-logo-group[aria-hidden="true"]{display:none}
+}
+</style>
+<script>
+(()=>{
+ const strip=document.querySelector('.tech-logo-marquee');
+ const track=strip?.querySelector('.tech-logo-track');
+ const first=track?.querySelector('.tech-logo-group');
+ if(!strip||!track||!first)return;
+ function fit(){
+   const distance=first.getBoundingClientRect().width;
+   if(!distance)return;
+   track.style.setProperty('--brand-loop',distance+'px');
+   const copies=Math.max(2,Math.ceil(strip.clientWidth/distance)+1);
+   while(track.children.length<copies){
+     const clone=first.cloneNode(true);
+     clone.setAttribute('aria-hidden','true');
+     clone.querySelectorAll('img').forEach(img=>img.alt='');
+     track.appendChild(clone);
+   }
+ }
+ fit();
+ window.addEventListener('resize',fit,{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(fit).observe(strip);
+})();
+</script>
 </body>
 </html>
