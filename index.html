@@ -647,7 +647,7 @@ html.classic-home .editorial-landing{display:none}
 
     <section class="afterschool" id="afterschool">
       <div class="wrap after-grid">
-        <figure class="after-visual after-poster"><a href="assets/poster-elements/after-school-program.png" target="_blank" rel="noopener" aria-label="查看课后晚托班海报大图"><img src="assets/poster-elements/after-school-program.png" alt="课后晚托班辅导计划，包含作业辅导、提供晚点、阅读培养和安全接送" loading="lazy" decoding="async"></a><figcaption>课后晚托班辅导计划 <span>点击查看大图 ↗</span></figcaption></figure>
+        <div class="after-visual after-poster"><div class="after-panel-title"><span>AFTER-SCHOOL PROGRAM</span><strong>After-school<br>Learning Studio</strong><p>放学后 · 一起完成今天</p></div><a href="assets/poster-elements/after-school-program.png" target="_blank" rel="noopener" aria-label="查看课后晚托班海报大图"><img src="assets/poster-elements/after-school-program.png" alt="课后晚托班辅导计划海报" loading="lazy" decoding="async"><span>查看海报 ↗</span></a></div>
         <div class="after-copy"><div class="eyebrow">After-school learning</div><h2>放学以后，<br>学习有人陪。</h2><p>课后学习中心为放学后的孩子提供一个有老师陪伴的学习时段。孩子可以在这里完成作业、整理任务，也能及时向老师提出学习中的问题。</p><ul class="check-list"><li>老师陪伴孩子按计划完成当天作业</li><li>帮助孩子整理任务、安排学习时间</li><li>记录学习情况，方便家长了解当天进度</li></ul><a class="button primary" href="#contact">了解课后学习安排 <span class="arrow">↗</span></a></div>
       </div>
     </section>
@@ -1092,6 +1092,22 @@ html.classic-home main>.hero.wrap{
  #afterschool .after-poster a{width:60px;flex-shrink:0}
  #afterschool .after-poster figcaption{align-items:flex-start;white-space:normal}
 }
+
+/* After-school program */
+#afterschool .after-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+#afterschool .after-copy{order:0}
+#afterschool .after-visual.after-poster{order:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-content:normal;gap:clamp(12px,2vw,30px);min-height:0;padding:clamp(20px,2.5vw,42px);overflow:hidden;border:0;border-radius:24px;background:radial-gradient(ellipse at 10% 100%,#21834a 0%,transparent 58%),#123e29;color:#fff}
+#afterschool .after-poster:before{display:block;content:"";position:absolute;inset:auto auto -135px -100px;width:310px;height:310px;border:1px solid #ffffff24;border-radius:50%;background:none;opacity:1;pointer-events:none}
+#afterschool .after-poster:after{display:none}
+#afterschool .after-panel-title,#afterschool .after-poster a{position:relative;z-index:1}
+#afterschool .after-panel-title span{display:block;font-size:clamp(8px,.7vw,11px);letter-spacing:.14em;font-weight:650;color:#c5e89d;line-height:1.5}
+#afterschool .after-panel-title strong{display:block;font-size:clamp(21px,2.2vw,38px);font-weight:600;letter-spacing:-.045em;line-height:1.08;margin:14px 0}
+#afterschool .after-panel-title p{font-size:clamp(10px,1vw,14px);color:#e1efdf;line-height:1.5}
+#afterschool .after-poster a{display:block;width:100%;max-width:260px;justify-self:center;box-shadow:none;border-radius:4px;text-align:center}
+#afterschool .after-poster img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 8px 22px #08241555}
+#afterschool .after-poster a span{display:block;margin-top:8px;font-size:11px;color:#e1efdf}
+@media(max-width:900px){#afterschool .after-grid{grid-template-columns:1fr;gap:24px}#afterschool .after-visual.after-poster{padding:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#afterschool .after-panel-title strong{font-size:clamp(24px,5vw,38px)}}
+@media(max-width:480px){#afterschool .after-visual.after-poster{padding:18px;gap:14px;border-radius:18px}#afterschool .after-panel-title strong{font-size:clamp(20px,5.5vw,27px)}}
 </style>
 <script>
 /* iOS may render Unicode arrows and stars as emoji. Draw phone icons
