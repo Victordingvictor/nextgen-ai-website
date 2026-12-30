@@ -1310,5 +1310,17 @@ html.classic-home main>.hero.wrap{
  .landing-dots{top:8px;right:10px}
 }
 </style>
+<style>
+.landing-dots{gap:2px;padding:2px 4px;background:rgba(18,41,28,.18);border-radius:20px}
+.landing-dots button{width:23px;height:24px}
+.landing-dots button::after{width:7px;height:7px;background:rgba(255,255,255,.58);box-shadow:0 0 3px #18342166}
+.landing-dots button[aria-current="true"]::after{background:#fff;transform:scale(1.15)}
+@media(min-width:801px){
+ html.classic-home main>.hero.wrap .single-hero-art::after{
+   background:linear-gradient(90deg,#fff 0%,#fff 20%,rgba(255,255,255,.93) 26%,rgba(255,255,255,.55) 33%,rgba(255,255,255,.15) 40%,transparent 46%);
+   pointer-events:none;
+ }
+}
+</style>
 </body>
 </html>
