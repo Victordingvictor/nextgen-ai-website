@@ -782,6 +782,7 @@ document.querySelectorAll('.poster-open').forEach(btn=>btn.addEventListener('cli
  dialog.querySelector('.detail-eyebrow').textContent=btn.dataset.detailKind==='admission'?'ACADEMIC PATHWAYS':'COURSE DETAILS';
  title.textContent=detail.title||btn.querySelector('strong').textContent;
  dialog.querySelector('.detail-copy a').textContent=btn.dataset.detailKind==='admission'?'咨询升学规划 ↗':'咨询课程 ↗';
+ window.ngaiRenderMobileArrows?.();
  images=detail.images?.length?detail.images:[file];
  imageLabels=detail.imageLabels||images.map((_,i)=>i===0?'课程海报':'图片 '+(i+1));
  summary.textContent=detail.summary||'';summary.hidden=!detail.summary;
@@ -954,5 +955,121 @@ html.classic-home main>.hero.wrap{
 .planner-entry h3{font-size:clamp(23px,3vw,36px);margin:8px 0}.planner-entry p{color:#536357;line-height:1.7;max-width:650px;margin:0}.planner-entry .button{flex-shrink:0}
 @media(max-width:700px){.planner-entry{align-items:flex-start;flex-direction:column}}
 </style>
+
+<style>
+/* Phone-only layout: preserve the desktop hero, modal and card widths. */
+@media(max-width:700px){
+  html.classic-home main>.hero.wrap{
+    flex-direction:column;align-items:stretch;justify-content:flex-start;
+    padding:0;min-height:calc(var(--visible-height,100dvh) - var(--nav-height,71px))!important;height:auto!important;
+  }
+  html.classic-home main>.hero.wrap .single-hero-art{
+    position:relative;inset:auto;order:-1;width:100%;height:auto;margin:0;padding:0;
+  }
+  html.classic-home main>.hero.wrap .single-hero-frame{width:100%;height:auto}
+  html.classic-home main>.hero.wrap .single-hero-frame img{
+    display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;
+    aspect-ratio:1990/1280;
+  }
+  html.classic-home main>.hero.wrap .single-hero-art::after{display:none}
+  html.classic-home main>.hero.wrap .hero-copy{
+    flex:1;display:flex;flex-direction:column;justify-content:center;
+    width:calc(100% - 48px);max-width:540px;margin:0 auto;padding:22px 0 56px;
+  }
+  html.classic-home main>.hero.wrap .hero-copy .eyebrow{margin-bottom:16px}
+  html.classic-home main>.hero.wrap .hero-copy>p{margin:18px 0 22px}
+  html.classic-home main>.hero.wrap .hero-copy .actions{margin-bottom:0}
+
+  #pathways>.wrap>.wrap{width:100%;max-width:none;margin:0}
+
+  .hk-event-dialog{
+    width:calc(100% - 28px);max-width:480px;
+    max-height:calc(var(--visible-height,100dvh) - 24px);
+    padding:12px 14px 14px;overflow-y:auto;
+  }
+  .hk-event-close{
+    position:absolute;top:8px;right:8px;z-index:1;margin:0;
+    width:32px;height:32px;line-height:1;color:#168333;
+  }
+  .hk-event-content{
+    grid-template-columns:minmax(0,1fr);gap:8px;padding-top:24px;align-items:start;
+  }
+  .hk-event-content img{
+    display:block;justify-self:center;width:auto;max-width:100%;height:auto;
+    max-height:min(54dvh,max(100px,calc(var(--visible-height,100dvh) - 238px)));
+    aspect-ratio:2481/3509;object-fit:contain;
+  }
+  .hk-event-content>div{display:grid;gap:5px;justify-items:start;min-width:0}
+  .hk-event-content .eyebrow{margin:0}
+  .hk-event-content h2{margin:0;font-size:clamp(20px,5.3vw,25px);line-height:1.2}
+  .hk-event-content p{margin:0;font-size:14px;line-height:1.35}
+  .hk-event-content .button{min-height:40px;padding:0 15px;margin:3px 0 0;gap:8px}
+
+  .ngai-mobile-arrow{
+    display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;
+    overflow:visible;pointer-events:none;
+  }
+  .check-list li::before{
+    content:"";
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317a62f' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M7 6h11v11'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:center;background-size:13px 13px;
+  }
+}
+@media(max-width:360px){
+  html.classic-home main>.hero.wrap .hero-copy{width:calc(100% - 36px)}
+  html.classic-home main>.hero.wrap .hero-copy .green-word{white-space:normal}
+  .hk-event-dialog{padding:10px 12px 12px}
+  .hk-event-content{gap:6px;padding-top:22px}
+  .hk-event-content>div{gap:4px}
+}
+</style>
+<script>
+/* iOS may render U+2197 as a colored emoji. Use the same simple arrow
+   drawn as a vector on phones; leave desktop glyphs and spacing untouched. */
+(()=>{
+ const phone=matchMedia('(max-width:700px)');
+ const ns='http://www.w3.org/2000/svg';
+ function icon(){
+   const svg=document.createElementNS(ns,'svg');
+   svg.setAttribute('class','ngai-mobile-arrow');
+   svg.setAttribute('viewBox','0 0 24 24');
+   svg.setAttribute('fill','none');
+   svg.setAttribute('stroke','currentColor');
+   svg.setAttribute('stroke-width','2');
+   svg.setAttribute('stroke-linecap','round');
+   svg.setAttribute('stroke-linejoin','round');
+   svg.setAttribute('aria-hidden','true');
+   svg.setAttribute('focusable','false');
+   const path=document.createElementNS(ns,'path');
+   path.setAttribute('d','M6 18 18 6M7 6h11v11');
+   svg.appendChild(path);
+   return svg;
+ }
+ function render(){
+   if(!phone.matches){
+     document.querySelectorAll('.ngai-mobile-arrow').forEach(svg=>svg.replaceWith(document.createTextNode('↗')));
+     return;
+   }
+   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+     acceptNode(node){
+       const el=node.parentElement;
+       return node.nodeValue.includes('↗')&&el&&el.closest('a,button')&&!el.closest('script,style,svg')
+         ?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+     }
+   });
+   const nodes=[];
+   while(walker.nextNode())nodes.push(walker.currentNode);
+   nodes.forEach(node=>{
+     const parts=node.nodeValue.split('↗'),frag=document.createDocumentFragment();
+     parts.forEach((part,i)=>{if(i)frag.appendChild(icon());if(part)frag.appendChild(document.createTextNode(part))});
+     node.replaceWith(frag);
+   });
+ }
+ window.ngaiRenderMobileArrows=render;
+ render();
+ if(phone.addEventListener)phone.addEventListener('change',render);else phone.addListener(render);
+})();
+</script>
+
 </body>
 </html>
