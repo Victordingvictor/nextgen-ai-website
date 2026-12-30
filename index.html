@@ -1375,7 +1375,14 @@ html.classic-home main>.hero.wrap{
     margin:0;padding:0;border:0;border-radius:0;object-fit:cover;object-position:center;
   }
   html.classic-home main>.hero.wrap .single-hero-art::after{left:0;right:0;bottom:-1px}
-  .activity-float{bottom:calc(clamp(14px,2vw,30px) + env(safe-area-inset-bottom,0px))}
+  .activity-float{bottom:calc(clamp(14px,2vw,30px) + env(safe-area-inset-bottom,0px));overflow:visible;isolation:isolate}
+  /* Fade the phone button's glow to zero within the available viewport inset.
+     This avoids Safari clipping the blur into a rectangular edge. */
+  .activity-float>.activity-launch{box-shadow:none}
+  .activity-float:has(>.activity-launch:not([hidden]))::before{
+    content:"";position:absolute;inset:-12px;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse closest-side at 50% 54%,rgba(239,115,24,.25) 0%,rgba(239,115,24,.21) 48%,rgba(239,115,24,.13) 66%,rgba(239,115,24,.04) 86%,rgba(239,115,24,0) 100%);
+  }
 
   /* On iOS the native browser chrome can only take a solid tint.
      Blend the webpage's image to that same green at both edges. */
