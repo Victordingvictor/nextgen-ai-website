@@ -1269,8 +1269,9 @@ html.classic-home main>.hero.wrap{
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const frames=[...document.querySelectorAll('.single-hero-frame,.editorial-visual')];
  if(!frames.length)return;
- let active=0,timer=null;
+ let active=0,timer=null,ready=false;
  function select(i){
+   if(i===1&&!ready)return;
    active=i;
    frames.forEach(frame=>{
      frame.classList.toggle('show-secondary',i===1);
@@ -1282,26 +1283,33 @@ html.classic-home main>.hero.wrap{
  }
  function schedule(){
    clearTimeout(timer);
-   if(!document.hidden&&!motion.matches)timer=setTimeout(()=>{select(1-active);schedule();},5000);
+   if(ready&&!document.hidden&&!motion.matches)timer=setTimeout(()=>{select(1-active);schedule();},5000);
  }
+ frames.forEach(frame=>{
+   frame.classList.add('landing-rotation');
+   const second=document.createElement('img');
+   second.className='landing-secondary';second.alt='Next Gen AI 封面';second.setAttribute('aria-hidden','true');frame.append(second);
+   const dots=document.createElement('div');dots.className='landing-dots';dots.setAttribute('aria-label','首屏图片切换');
+   ['第一张图片','第二张图片'].forEach((label,i)=>{
+     const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',label);
+     if(i===1)button.disabled=true;
+     button.addEventListener('click',()=>{select(i);schedule();});dots.append(button);
+   });
+   frame.append(dots);
+ });
+ select(0);
  const probe=new Image();
  probe.onload=()=>{
    frames.forEach(frame=>{
-     frame.classList.add('landing-rotation');
-     const second=document.createElement('img');
-     second.className='landing-secondary';second.src=probe.src;second.alt='Next Gen AI 封面';frame.append(second);
-     const dots=document.createElement('div');dots.className='landing-dots';dots.setAttribute('aria-label','首屏图片切换');
-     ['第一张图片','第二张图片'].forEach((label,i)=>{
-       const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',label);
-       button.addEventListener('click',()=>{select(i);schedule();});dots.append(button);
-     });
-     frame.append(dots);
+     frame.querySelector('.landing-secondary').src=probe.src;
+     frame.querySelectorAll('.landing-dots button')[1].disabled=false;
    });
-   select(0);schedule();
-   document.addEventListener('visibilitychange',schedule);
-   motion.addEventListener('change',schedule);
+   ready=true;schedule();
  };
+ probe.onerror=()=>{frames.forEach(frame=>frame.querySelectorAll('.landing-dots button')[1].hidden=true);};
  probe.src='assets/poster-elements/ngai-cover.png';
+ document.addEventListener('visibilitychange',schedule);
+ motion.addEventListener('change',schedule);
 })();
 </script>
 <style>
@@ -1382,6 +1390,13 @@ html.classic-home main>.hero.wrap{
 .course-card.folder-entry .course-icon{
  background:color-mix(in srgb,var(--folder-color) 14%,white);
  color:color-mix(in srgb,var(--folder-color) 74%,#173c2a);
+}
+</style>
+<style>
+@media(min-width:801px){
+ html.classic-home main>.hero.wrap .single-hero-art::after{
+  background:linear-gradient(90deg,#fff 0%,#fff 18%,rgba(255,255,255,.93) 24%,rgba(255,255,255,.55) 31%,rgba(255,255,255,.15) 38%,transparent 44%);
+ }
 }
 </style>
 </body>
