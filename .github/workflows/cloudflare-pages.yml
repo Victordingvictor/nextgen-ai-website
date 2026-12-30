@@ -5,7 +5,6 @@ on:
     paths:
       - 'index.html'
       - 'assets/**'
-      - 'academic-vibecoding*.jpg'
       - '.github/workflows/cloudflare-pages.yml'
   workflow_dispatch:
 permissions:
@@ -25,7 +24,6 @@ jobs:
         run: |
           mkdir deploy-site
           cp index.html deploy-site/
-          cp academic-vibecoding*.jpg deploy-site/
           cp -R assets deploy-site/
       - name: Deploy
         run: npx --yes wrangler@4 pages deploy deploy-site --project-name=nextgenai --branch=main
