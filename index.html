@@ -647,7 +647,7 @@ html.classic-home .editorial-landing{display:none}
 
     <section class="afterschool" id="afterschool">
       <div class="wrap after-grid">
-        <div class="after-visual"><div class="study-note">放学后来到学习空间，在老师陪伴下整理当天任务、完成作业，并逐步建立自己的学习节奏。</div><div class="big-word">After-school<em>Learning Studio</em></div><div class="mini-note">放学后 · 一起完成今天</div></div>
+        <figure class="after-visual after-poster"><a href="assets/poster-elements/after-school-program.png" target="_blank" rel="noopener" aria-label="查看课后晚托班海报大图"><img src="assets/poster-elements/after-school-program.png" alt="课后晚托班辅导计划，包含作业辅导、提供晚点、阅读培养和安全接送" loading="lazy" decoding="async"></a><figcaption>课后晚托班辅导计划 <span>点击查看大图 ↗</span></figcaption></figure>
         <div class="after-copy"><div class="eyebrow">After-school learning</div><h2>放学以后，<br>学习有人陪。</h2><p>课后学习中心为放学后的孩子提供一个有老师陪伴的学习时段。孩子可以在这里完成作业、整理任务，也能及时向老师提出学习中的问题。</p><ul class="check-list"><li>老师陪伴孩子按计划完成当天作业</li><li>帮助孩子整理任务、安排学习时间</li><li>记录学习情况，方便家长了解当天进度</li></ul><a class="button primary" href="#contact">了解课后学习安排 <span class="arrow">↗</span></a></div>
       </div>
     </section>
@@ -1068,6 +1068,15 @@ html.classic-home main>.hero.wrap{
   #about .about-values{padding:5px 16px}
   #about .value{padding:17px 0}
 }
+
+/* After-school program poster */
+#afterschool .after-visual.after-poster{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;margin:0;padding:clamp(20px,3vw,42px);gap:14px;background:#edf2ed;color:#293b2d;overflow:hidden;border-radius:22px}
+#afterschool .after-poster:before,#afterschool .after-poster:after{display:none}
+#afterschool .after-poster a{display:block;width:min(100%,380px);position:relative;border-radius:4px;box-shadow:0 12px 30px #1a35232b}
+#afterschool .after-poster img{display:block;width:100%;height:auto;border-radius:4px}
+#afterschool .after-poster figcaption{width:min(100%,380px);display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.5;color:#435448}
+#afterschool .after-poster figcaption span{color:#627166;white-space:nowrap}
+@media(max-width:760px){#afterschool .after-grid{display:flex;flex-direction:column;align-items:stretch;gap:24px}#afterschool .after-copy{order:0}#afterschool .after-poster{order:1;padding:18px;border-radius:16px}#afterschool .after-poster a,#afterschool .after-poster figcaption{width:min(100%,320px)}}
 </style>
 <script>
 /* iOS may render Unicode arrows and stars as emoji. Draw phone icons
